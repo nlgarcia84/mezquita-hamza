@@ -95,7 +95,8 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
   <nav
     id="mobile-menu"
     aria-label="Navegación móvil"
-    class="hidden border-t border-border bg-surface px-6 py-4 lg:hidden"
+    aria-hidden="true"
+    class="pointer-events-none invisible absolute left-0 right-0 top-full -translate-y-2 border-t border-border bg-surface px-6 py-4 opacity-0 shadow-lg shadow-primary/10 transition-[opacity,transform,visibility] duration-200 ease-out lg:hidden"
   >
     <ul class="flex flex-col gap-1">
       {navLinks.map((link) => (
@@ -139,7 +140,15 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
   // Comprobamos que los elementos existen en el DOM
   if (menuToggle && mobileMenu && menuIcon && closeIcon) {
     const syncMenuState = (isOpen: boolean) => {
-      mobileMenu.classList.toggle("hidden", !isOpen);
+      mobileMenu.classList.toggle("pointer-events-none", !isOpen);
+      mobileMenu.classList.toggle("pointer-events-auto", isOpen);
+      mobileMenu.classList.toggle("invisible", !isOpen);
+      mobileMenu.classList.toggle("visible", isOpen);
+      mobileMenu.classList.toggle("-translate-y-2", !isOpen);
+      mobileMenu.classList.toggle("translate-y-0", isOpen);
+      mobileMenu.classList.toggle("opacity-0", !isOpen);
+      mobileMenu.classList.toggle("opacity-100", isOpen);
+      mobileMenu.setAttribute("aria-hidden", String(!isOpen));
       menuToggle.setAttribute("aria-expanded", String(isOpen));
       menuToggle.setAttribute(
         "aria-label",
