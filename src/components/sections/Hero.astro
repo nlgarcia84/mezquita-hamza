@@ -3,30 +3,53 @@ import { Image } from "astro:assets";
 import mezquitaInterior from "@/assets/images/mezquita-interior.png";
 import { ArrowRight, Heart } from "@lucide/astro";
 import Button from "@/components/ui/Button.astro";
+import islamicPattern from "@/assets/patterns/islamic-pattern.svg?url&no-inline";
 ---
 
-<section class="bg-background">
-  <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:px-8 lg:py-24">
+<img
+  src={islamicPattern}
+  alt=""
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-20"
+/>
+<section class="relative isolate overflow-hidden bg-background">
+  <!-- Patrón geométrico decorativo -->
+  <!-- Patrón geométrico decorativo -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-0 opacity-[0.08]"
+    style={{
+      backgroundImage: `url("${islamicPattern}")`,
+      backgroundSize: "1440px auto",
+      backgroundRepeat: "repeat",
+      maskImage: "linear-gradient(to bottom, black, transparent)",
+    }}
+  ></div>
+
+  <!-- Contenedor principal -->
+  <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-6 py-12 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-16">
     <!-- Contenido textual -->
     <div class="min-w-0">
       <div class="flex items-center gap-3">
         <span class="h-px w-8 bg-accent" aria-hidden="true"></span>
 
-        <span class="text-xs font-semibold uppercase tracking-widest text-[#92733D]">
+        <span class="text-xs font-semibold uppercase tracking-widest text-accent-dark">
           Barcelona · Desde 1999
         </span>
       </div>
 
       <h1 class="mt-5 font-display text-4xl font-medium leading-[1.1] tracking-tight text-balance text-primary sm:text-5xl lg:text-6xl">
-        Un espacio de fe, comunidad y<span class="italic">esperanza.</span>
+        Un espacio de fe, comunidad y <span class="italic">esperanza.</span>
       </h1>
+
       <p class="mt-6 max-w-lg text-lg leading-relaxed text-muted">
         Desde 1999, acompañamos a nuestra comunidad en su crecimiento
         espiritual, educativo y social. Hoy, juntos, construimos el futuro de
         nuestra mezquita.
       </p>
+
+      <!-- Acciones principales -->
       <div class="mt-8 flex flex-wrap items-center gap-4">
-        <!-- boton de donaciones hero -->
         <Button
           href="/donaciones"
           variant="primary"
@@ -37,7 +60,6 @@ import Button from "@/components/ui/Button.astro";
           Apoya nuestro proyecto
         </Button>
 
-        <!-- boton de about hero -->
         <Button
           href="/nosotros"
           variant="ghost"
@@ -51,7 +73,7 @@ import Button from "@/components/ui/Button.astro";
     </div>
 
     <!-- Contenido visual -->
-    <div class="min-w-0 overflow-hidden rounded-2xl shadow-xl shadow-primary/10">
+    <div class="min-w-0 overflow-hidden rounded-t-[50%_35%] rounded-b-2xl shadow-xl shadow-primary/10">
       <Image
         src={mezquitaInterior}
         alt="Interior de la mezquita Hamza de Barcelona"
