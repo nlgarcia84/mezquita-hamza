@@ -1,0 +1,104 @@
+---
+import { fundraising } from "@/data/fundraising";
+import { Heart } from "@lucide/astro";
+
+const percentage =
+  fundraising.goal > 0
+    ? (Math.max(0, fundraising.raised) / fundraising.goal) * 100
+    : 0;
+
+const remaining = Math.max(0, fundraising.goal - fundraising.raised);
+
+const progress = Math.min(100, Math.max(0, percentage));
+
+const currencyFormatter = new Intl.NumberFormat("es-ES", {
+  style: "currency",
+  currency: fundraising.currency,
+  maximumFractionDigits: 0,
+});
+
+const formattedRaised = currencyFormatter.format(fundraising.raised);
+const formattedGoal = currencyFormatter.format(fundraising.goal);
+const formattedRemaining = currencyFormatter.format(remaining);
+const formattedPercentage = new Intl.NumberFormat("es-ES", {
+  maximumFractionDigits: 1,
+}).format(percentage);
+
+const formattedDate = new Intl.DateTimeFormat("es-ES", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(new Date(fundraising.updatedAt));
+---
+
+<section id="fundraising" class="bg-primary text-white">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:px-8 lg:py-24">
+    <!-- Columna izquierda: contenido -->
+    <div class="min-w-0">
+      <div class="flex items-center gap-3">
+        <span class="h-px w-8 bg-accent" aria-hidden="true"></span>
+        <span class="text-xs font-semibold uppercase tracking-widest text-accent">
+          Campaña de recaudación
+        </span>
+      </div>
+      <h2 class="mt-5 font-display text-4xl font-medium leading-tight tracking-tight text-white sm:text-5xl">
+        {fundraising.title}
+      </h2>
+      <p class="mt-6 max-w-lg text-lg leading-relaxed text-white/80">
+        {fundraising.description}
+      </p>
+    </div>
+
+    <!-- Columna derecha: recaudación -->
+    <div class="min-w-0">
+      <div class="rounded-2xl border border-white/15 bg-white/5 p-6 lg:p-8">
+        <span class="text-xs font-semibold uppercase tracking-widest text-accent">
+          Total recaudado
+        </span>
+
+        <p class="mt-3 text-4xl font-semibold tabular-nums sm:text-5xl">
+          {formattedRaised}
+        </p>
+
+        <p class="mt-2 text-sm text-white/80">Objetivo: {formattedGoal}</p>
+
+        <!-- Barra de progreso -->
+        <div
+          class="mt-6 h-3 w-full overflow-hidden rounded-full bg-white/15"
+          role="progressbar"
+          aria-label="Progreso de la campaña de recaudación"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+          aria-valuetext={`${formattedPercentage} % recaudado`}
+        >
+          <div
+            class="h-full rounded-full bg-accent"
+            style={{ width: `${progress}%` }}
+          ></div>
+        </div>
+
+        <!-- Indicadores de recaudación -->
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <p class="text-sm font-semibold text-accent">
+            {formattedPercentage} % conseguido
+          </p>
+
+          <p class="text-sm text-white/80">Faltan {formattedRemaining}</p>
+        </div>
+        <a
+          href="/donaciones"
+          class="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-accent px-6 py-3.5 font-semibold text-primary transition-colors duration-200 hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        >
+          <Heart size={20} aria-hidden="true" />
+          Realizar una donación
+        </a>
+        <p class="mt-4 text-center text-xs text-white/60">
+          Actualizado el
+          <time datetime={fundraising.updatedAt}>{formattedDate}</time>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
