@@ -7,14 +7,21 @@
   --font-sans: "Manrope Variable", sans-serif;
   --font-display: "Playfair Display Variable", serif;
 
-  /* Brand colors */
+  /* Primary colors */
   --color-primary: #123c32;
-  --color-accent: #b89b5e;
-  --color-background: #f5f1e8;
-  --color-foreground: #192320;
-  --color-surface: #ffffff;
+  --color-primary-dark: #0c2b24;
+  --color-primary-light: #1d5143;
 
-  /* Secondary colors */
+  /* Accent colors */
+  --color-accent: #b89b5e;
+  --color-accent-dark: #92743e;
+  --color-accent-light: #e8dcc2;
+
+  /* Neutral colors */
+  --color-background: #f5f1e8;
+  --color-surface: #ffffff;
+  --color-surface-warm: #faf8f3;
+  --color-foreground: #192320;
   --color-muted: #59665d;
   --color-border: #e4dfd5;
 }

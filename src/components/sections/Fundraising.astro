@@ -1,6 +1,7 @@
 ---
 import { fundraising } from "@/data/fundraising";
 import { Heart } from "@lucide/astro";
+import Button from "@/components/ui/Button.astro";
 
 const percentage =
   fundraising.goal > 0
@@ -87,13 +88,10 @@ const formattedDate = new Intl.DateTimeFormat("es-ES", {
 
           <p class="text-sm text-white/80">Faltan {formattedRemaining}</p>
         </div>
-        <a
-          href="/donaciones"
-          class="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-accent px-6 py-3.5 font-semibold text-primary transition-colors duration-200 hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-        >
+        <Button href="/donaciones" variant="accent" fullWidth class="mt-6">
           <Heart size={20} aria-hidden="true" />
           Realizar una donación
-        </a>
+        </Button>
         <p class="mt-4 text-center text-xs text-white/60">
           Actualizado el
           <time datetime={fundraising.updatedAt}>{formattedDate}</time>

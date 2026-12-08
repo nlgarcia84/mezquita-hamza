@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import mezquitaInterior from "@/assets/images/mezquita-interior.png";
 import { ArrowRight, Heart } from "@lucide/astro";
+import Button from "@/components/ui/Button.astro";
 ---
 
 <section class="bg-background">
@@ -25,25 +26,27 @@ import { ArrowRight, Heart } from "@lucide/astro";
         nuestra mezquita.
       </p>
       <div class="mt-8 flex flex-wrap items-center gap-4">
-        <a
+        <!-- boton de donaciones hero -->
+        <Button
           href="/donaciones"
-          class="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary/90 focus-visible:outline-2
-focus-visible:outline-offset-4
-focus-visible:outline-primary"
+          variant="primary"
+          size="lg"
+          class="w-full sm:w-auto"
         >
           <Heart size={18} aria-hidden="true" />
           Apoya nuestro proyecto
-        </a>
+        </Button>
 
-        <a
+        <!-- boton de about hero -->
+        <Button
           href="/nosotros"
-          class="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors duration-200 hover:text-primary/70 focus-visible:outline-2
-focus-visible:outline-offset-4
-focus-visible:outline-primary"
+          variant="ghost"
+          size="lg"
+          class="w-full sm:w-auto"
         >
           Nuestra historia
           <ArrowRight size={16} aria-hidden="true" />
-        </a>
+        </Button>
       </div>
     </div>
 
