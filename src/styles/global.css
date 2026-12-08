@@ -1,0 +1,20 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/playfair-display";
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: "Manrope Variable", sans-serif;
+  --font-display: "Playfair Display Variable", serif;
+
+  /* Brand colors */
+  --color-primary: #123c32;
+  --color-accent: #b89b5e;
+  --color-background: #f5f1e8;
+  --color-foreground: #192320;
+  --color-surface: #ffffff;
+
+  /* Secondary colors */
+  --color-muted: #59665d;
+  --color-border: #e4dfd5;
+}
