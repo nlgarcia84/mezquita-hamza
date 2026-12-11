@@ -1,0 +1,21 @@
+---
+import islamicPattern from "@/assets/patterns/islamic-pattern.svg?url&no-inline";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  class:list={["pointer-events-none absolute", className]}
+  style={{
+    backgroundImage: `url("${islamicPattern}")`,
+    backgroundSize: "2880px auto",
+    backgroundPosition: "center top",
+    backgroundRepeat: "repeat",
+    maskImage: "linear-gradient(to bottom, black, transparent)",
+  }}
+></div>

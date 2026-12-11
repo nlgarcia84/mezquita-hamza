@@ -1,0 +1,36 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+
+const description =
+  "Conoce el propósito de la campaña para construir el futuro de la comunidad de Masjid Hamza. Los métodos de donación se incorporarán en una fase posterior.";
+---
+
+<MainLayout title="Donaciones | Masjid Hamza" description={description}>
+  <PageHeader title="Apoya el futuro de nuestra comunidad" description={description} />
+
+  <section class="bg-surface">
+    <div class="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:px-8 lg:py-24">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent-dark">
+          Una campaña compartida
+        </p>
+        <h2 class="mt-4 font-display text-3xl font-medium leading-tight text-primary sm:text-4xl">
+          Construyamos juntos nuestra nueva mezquita.
+        </h2>
+      </div>
+
+      <div class="max-w-2xl space-y-5 text-lg leading-relaxed text-muted">
+        <p>
+          Tu apoyo contribuye a garantizar el futuro de nuestra comunidad y de
+          las próximas generaciones.
+        </p>
+        <p>
+          La integración de los métodos de donación se desarrollará en una
+          fase posterior. Esta página no procesa pagos ni solicita datos
+          personales.
+        </p>
+      </div>
+    </div>
+  </section>
+</MainLayout>

@@ -1,0 +1,42 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import Button from "@/components/ui/Button.astro";
+
+const title = "Nuestra historia y nuestro compromiso";
+const description =
+  "Desde 1999, Masjid Hamza acompaña a su comunidad en su crecimiento espiritual, educativo y social desde El Clot, Barcelona.";
+---
+
+<MainLayout title="Nosotros | Masjid Hamza" description={description}>
+  <PageHeader title={title} description={description} />
+
+  <section class="bg-surface">
+    <div class="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:px-8 lg:py-24">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent-dark">
+          Un espacio de fe y comunidad
+        </p>
+        <h2 class="mt-4 font-display text-3xl font-medium leading-tight text-primary sm:text-4xl">
+          Una comunidad que mira hacia el futuro.
+        </h2>
+      </div>
+
+      <div class="max-w-2xl space-y-5 text-lg leading-relaxed text-muted">
+        <p>
+          Masjid Hamza nace con una vocación sencilla: ofrecer un espacio de
+          fe, comunidad y esperanza para las personas que forman parte de su
+          entorno.
+        </p>
+        <p>
+          Esta página recogerá progresivamente la historia y el trabajo de la
+          mezquita a medida que la comunidad valide y comparta sus contenidos
+          institucionales.
+        </p>
+        <Button href="/donaciones" variant="accent" size="lg">
+          Apoya nuestro proyecto
+        </Button>
+      </div>
+    </div>
+  </section>
+</MainLayout>

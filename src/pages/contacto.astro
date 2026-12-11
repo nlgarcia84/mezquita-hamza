@@ -1,0 +1,30 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+
+const description =
+  "Encuentra próximamente la información oficial para contactar con Masjid Hamza en El Clot, Barcelona.";
+---
+
+<MainLayout title="Contacto | Masjid Hamza" description={description}>
+  <PageHeader title="Estamos aquí para escucharte" description={description} />
+
+  <section class="bg-surface">
+    <div class="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent-dark">
+          El Clot · Barcelona
+        </p>
+        <h2 class="mt-4 font-display text-3xl font-medium leading-tight text-primary sm:text-4xl">
+          Los canales de contacto se publicarán próximamente.
+        </h2>
+      </div>
+
+      <p class="max-w-2xl text-lg leading-relaxed text-muted">
+        Estamos preparando una página de contacto clara y accesible. Hasta
+        entonces, no mostramos datos que todavía no hayan sido confirmados por
+        la comunidad.
+      </p>
+    </div>
+  </section>
+</MainLayout>
