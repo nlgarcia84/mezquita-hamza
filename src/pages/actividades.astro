@@ -1,0 +1,26 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+
+const description =
+  "Descubre las actividades de la comunidad de Masjid Hamza cuando la información oficial esté disponible.";
+---
+
+<MainLayout title="Actividades | Masjid Hamza" description={description}>
+  <PageHeader title="Actividades de la comunidad" description={description} />
+
+  <section class="bg-surface">
+    <div class="mx-auto max-w-3xl px-6 py-16 text-center lg:px-8 lg:py-24">
+      <p class="text-xs font-semibold uppercase tracking-widest text-accent-dark">
+        Próximamente
+      </p>
+      <h2 class="mt-4 font-display text-3xl font-medium leading-tight text-primary sm:text-4xl">
+        Un espacio para compartir lo que hacemos.
+      </h2>
+      <p class="mt-6 text-lg leading-relaxed text-muted">
+        Esta sección reunirá las actividades y propuestas de la comunidad con
+        información revisada por Masjid Hamza.
+      </p>
+    </div>
+  </section>
+</MainLayout>

@@ -1,0 +1,32 @@
+---
+import GeometricPattern from "@/components/ui/GeometricPattern.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+}
+
+const { title, description, eyebrow = "Masjid Hamza" } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden border-b border-border bg-background">
+  <GeometricPattern class="inset-0 z-0 opacity-[0.06]" />
+
+  <header class="relative z-10 mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
+    <div class="flex items-center gap-3">
+      <span class="h-px w-8 bg-accent" aria-hidden="true"></span>
+      <span class="text-xs font-semibold uppercase tracking-widest text-accent-dark">
+        {eyebrow}
+      </span>
+    </div>
+
+    <h1 class="mt-5 max-w-4xl font-display text-4xl font-medium leading-[1.1] tracking-tight text-balance text-primary sm:text-5xl lg:text-6xl">
+      {title}
+    </h1>
+
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+      {description}
+    </p>
+  </header>
+</section>

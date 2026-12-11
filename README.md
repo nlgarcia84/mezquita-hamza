@@ -4,7 +4,7 @@ Sitio web estático de Mezquita Hamza, Barcelona. La Home presenta la identidad 
 
 ## Estado actual
 
-La rama actual contiene la implementación de la Home y el refinamiento F04 del Design System, UX/UI y sección de fundraising.
+La rama actual contiene la Home, el refinamiento F04 del Design System, UX/UI y fundraising, y las páginas institucionales iniciales de F05.
 
 Incluye:
 
@@ -12,12 +12,12 @@ Incluye:
 - TypeScript en modo estricto.
 - Tailwind CSS 4 mediante Vite.
 - Tipografías locales Manrope Variable y Playfair Display Variable.
-- Componentes Astro reutilizables para layout, navegación, Hero, fundraising y botones.
+- Componentes Astro reutilizables para layout, navegación, Hero, PageHeader, patrón geométrico, fundraising y botones.
 - Optimización de imágenes locales a WebP durante el build.
 - Navegación móvil accesible con `aria-expanded`, `aria-hidden`, `inert`, cierre con Escape y restauración del foco.
 - Tests unitarios para el cálculo actual de fundraising.
 
-Las páginas institucionales, el blog, donaciones, pagos, horarios, contacto, SEO avanzado y privacidad pertenecen a fases posteriores y todavía no están implementados.
+El blog, los pagos, SEO avanzado y privacidad pertenecen a fases posteriores. Las páginas de horarios, actividades, contacto y donaciones están creadas como páginas informativas estáticas, sin servicios externos ni datos todavía no validados.
 
 ## Requisitos
 
@@ -69,7 +69,16 @@ src/
 └── utils/
 ```
 
-La ruta disponible actualmente es `/`, implementada en `src/pages/index.astro`.
+Las rutas estáticas disponibles actualmente son:
+
+- `/` — Home.
+- `/nosotros` — Historia y compromiso de la comunidad.
+- `/horarios` — Página preparada para horarios oficiales.
+- `/actividades` — Página preparada para actividades validadas.
+- `/contacto` — Página preparada para canales de contacto oficiales.
+- `/donaciones` — Información de campaña, sin procesamiento de pagos.
+
+El blog no está implementado todavía, aunque la navegación conserva su enlace para una fase posterior.
 
 ## Design System
 
@@ -104,6 +113,6 @@ No se deben modificar los datos de fundraising ni su función de cálculo sin ac
 
 ## Alcance futuro
 
-Quedan fuera del estado actual las páginas institucionales, routing completo, Content Collections para el blog, donaciones, Stripe, Santander, MAWAQIT, formulario de contacto, SEO avanzado, privacidad y lanzamiento.
+Quedan fuera del estado actual el blog con Content Collections, Stripe, Santander, MAWAQIT, el formulario de contacto funcional, SEO avanzado, privacidad y lanzamiento.
 
 Estas funcionalidades deben implementarse en fases independientes, manteniendo el Design System y los contratos de accesibilidad existentes.

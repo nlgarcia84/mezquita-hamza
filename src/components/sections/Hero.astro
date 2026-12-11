@@ -3,22 +3,12 @@ import { Image } from "astro:assets";
 import mezquitaInterior from "@/assets/images/mezquita-interior.png";
 import { ArrowRight, Heart } from "@lucide/astro";
 import Button from "@/components/ui/Button.astro";
-import islamicPattern from "@/assets/patterns/islamic-pattern.svg?url&no-inline";
+import GeometricPattern from "@/components/ui/GeometricPattern.astro";
 ---
 
 <section class="relative isolate overflow-hidden bg-background">
   <!-- Patrón geométrico decorativo -->
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-0 z-0 opacity-[0.08]"
-    style={{
-      backgroundImage: `url("${islamicPattern}")`,
-      backgroundSize: "2880px auto",
-      backgroundPosition: "center top",
-      backgroundRepeat: "repeat",
-      maskImage: "linear-gradient(to bottom, black, transparent)",
-    }}
-  ></div>
+  <GeometricPattern class="inset-0 z-0 opacity-[0.08]" />
 
   <!-- Contenedor principal -->
   <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-6 py-12 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-16">

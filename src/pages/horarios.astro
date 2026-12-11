@@ -1,0 +1,26 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+
+const description =
+  "Consulta en esta página la información oficial sobre los horarios de Masjid Hamza cuando esté disponible y validada por la comunidad.";
+---
+
+<MainLayout title="Horarios | Masjid Hamza" description={description}>
+  <PageHeader title="Horarios de oración y atención" description={description} />
+
+  <section class="bg-surface">
+    <div class="mx-auto max-w-3xl px-6 py-16 text-center lg:px-8 lg:py-24">
+      <p class="text-xs font-semibold uppercase tracking-widest text-accent-dark">
+        Información en preparación
+      </p>
+      <h2 class="mt-4 font-display text-3xl font-medium leading-tight text-primary sm:text-4xl">
+        Los horarios oficiales se publicarán aquí.
+      </h2>
+      <p class="mt-6 text-lg leading-relaxed text-muted">
+        Estamos preparando esta sección para ofrecer información clara y
+        actualizada sobre los horarios de la mezquita.
+      </p>
+    </div>
+  </section>
+</MainLayout>
