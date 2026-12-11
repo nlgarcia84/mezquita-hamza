@@ -4,10 +4,8 @@ import { Heart } from "@lucide/astro";
 import Button from "@/components/ui/Button.astro";
 import { calculateFundraising } from "@/utils/fundraising";
 
-const { realPercentage, remaining, progress } = calculateFundraising(
-  fundraising.raised,
-  fundraising.goal,
-);
+const { realPercentage, remaining, progress, validRaised, validGoal } =
+  calculateFundraising(fundraising.raised, fundraising.goal);
 
 const currencyFormatter = new Intl.NumberFormat("es-ES", {
   style: "currency",
@@ -15,8 +13,8 @@ const currencyFormatter = new Intl.NumberFormat("es-ES", {
   maximumFractionDigits: 0,
 });
 
-const formattedRaised = currencyFormatter.format(fundraising.raised);
-const formattedGoal = currencyFormatter.format(fundraising.goal);
+const formattedRaised = currencyFormatter.format(validRaised);
+const formattedGoal = currencyFormatter.format(validGoal);
 const formattedRemaining = currencyFormatter.format(remaining);
 
 const formattedPercentage = new Intl.NumberFormat("es-ES", {

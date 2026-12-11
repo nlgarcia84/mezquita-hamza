@@ -60,6 +60,22 @@ describe("calculateFundraising", () => {
       expectedRealPercentage: 0,
       expectedProgress: 0,
     },
+    {
+      name: "debe gestionar una recaudación NaN",
+      raised: NaN,
+      goal: 350000,
+      expectedRemaining: 350000,
+      expectedRealPercentage: 0,
+      expectedProgress: 0,
+    },
+    {
+      name: "debe gestionar un objetivo infinito",
+      raised: 110000,
+      goal: Infinity,
+      expectedRemaining: 0,
+      expectedRealPercentage: 0,
+      expectedProgress: 0,
+    },
   ];
 
   it.each(testCases)(
