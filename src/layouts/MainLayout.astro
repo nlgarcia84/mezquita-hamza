@@ -1,6 +1,7 @@
 ---
 import "@/styles/global.css";
 import Navbar from "@/components/layout/Navbar.astro";
+import Footer from "@/components/layout/Footer.astro";
 interface Props {
   title: string;
   description: string;
@@ -18,10 +19,11 @@ const { title, description } = Astro.props;
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <title>{title}</title>
   </head>
-  <body class="min-h-screen bg-background font-sans text-foreground antialiased">
+  <body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
     <Navbar />
-    <main>
+    <main class="flex-1">
       <slot />
     </main>
+    <Footer />
   </body>
 </html>

@@ -1,0 +1,112 @@
+---
+import { Image } from "astro:assets";
+import { ArrowUpRight, MapPin } from "@lucide/astro";
+import logo from "@/assets/images/logo.png";
+import GeometricPattern from "@/components/ui/GeometricPattern.astro";
+import Button from "@/components/ui/Button.astro";
+
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+const navLinks: NavLink[] = [
+  { label: "Inicio", href: "/" },
+  { label: "Nosotros", href: "/nosotros" },
+  { label: "Horarios", href: "/horarios" },
+  { label: "Actividades", href: "/actividades" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contacto", href: "/contacto" },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const currentYear = new Date().getFullYear();
+const mapsUrl =
+  "https://www.google.com/maps/search/?api=1&query=Carrer%20d%27Almenara%20Alta%2012%2C%20El%20Clot%2C%20Barcelona";
+---
+
+<footer class="relative isolate overflow-hidden bg-primary text-white">
+  <GeometricPattern class="inset-0 z-0 opacity-[0.05]" />
+
+  <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.25fr_0.85fr_0.95fr_1.15fr] lg:gap-10 lg:py-20">
+      <section aria-labelledby="footer-brand-title" class="max-w-xs">
+        <h2 id="footer-brand-title" class="sr-only">Masjid Hamza</h2>
+        <a href="/" aria-label="Masjid Hamza - Inicio" class="inline-block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+          <Image
+            src={logo}
+            alt="Masjid Hamza"
+            class="h-20 w-auto brightness-0 invert"
+            loading="lazy"
+          />
+        </a>
+        <p class="mt-6 text-sm leading-relaxed text-white/75">
+          Un espacio de fe, conocimiento y comunidad en Barcelona desde 1999.
+        </p>
+      </section>
+
+      <nav aria-labelledby="footer-navigation-title">
+        <h2 id="footer-navigation-title" class="text-xs font-semibold uppercase tracking-widest text-accent-light">
+          Navegación
+        </h2>
+        <ul class="mt-5 grid gap-3">
+          {navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={currentPath === link.href ? "page" : undefined}
+                class:list={[
+                  "inline-flex min-h-11 items-center rounded-sm text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
+                  currentPath === link.href
+                    ? "font-semibold text-white"
+                    : "text-white/75 hover:text-white",
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <section aria-labelledby="footer-location-title">
+        <h2 id="footer-location-title" class="text-xs font-semibold uppercase tracking-widest text-accent-light">
+          Encuéntranos
+        </h2>
+        <address class="mt-5 not-italic text-sm leading-relaxed text-white/75">
+          <span class="flex items-start gap-3">
+            <MapPin size={18} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+            <span>Carrer d'Almenara Alta, 12.<br />El Clot, Barcelona.</span>
+          </span>
+        </address>
+        <a
+          href={mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-5 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-accent-light transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        >
+          Ver ubicación en Google Maps
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </section>
+
+      <section aria-labelledby="footer-campaign-title">
+        <h2 id="footer-campaign-title" class="text-xs font-semibold uppercase tracking-widest text-accent-light">
+          Construyamos nuestro futuro
+        </h2>
+        <p class="mt-5 text-sm leading-relaxed text-white/75">
+          Ayúdanos a preservar nuestro legado y construir un futuro para las
+          próximas generaciones.
+        </p>
+        <Button href="/donaciones" variant="accent" size="md" class="mt-6">
+          Apoya la campaña
+        </Button>
+      </section>
+    </div>
+
+    <div class="flex flex-col gap-3 border-t border-white/15 py-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {currentYear} Masjid Hamza. Todos los derechos reservados.</p>
+      <span>Enlaces legales próximamente</span>
+    </div>
+  </div>
+</footer>
