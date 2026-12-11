@@ -6,12 +6,12 @@ import Button from "@/components/ui/Button.astro";
 import GeometricPattern from "@/components/ui/GeometricPattern.astro";
 ---
 
-<section class="relative isolate overflow-hidden bg-background">
+<section class="relative isolate overflow-hidden bg-surface-warm">
   <!-- Patrón geométrico decorativo -->
-  <GeometricPattern class="inset-0 z-0 opacity-[0.08]" />
+  <GeometricPattern class="inset-0 z-0 opacity-[0.06]" />
 
   <!-- Contenedor principal -->
-  <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-6 py-12 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-16">
+  <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-6 py-14 lg:grid-cols-2 lg:gap-20 lg:px-8 lg:py-24">
     <!-- Contenido textual -->
     <div class="min-w-0">
       <div class="flex items-center gap-3">
@@ -26,7 +26,7 @@ import GeometricPattern from "@/components/ui/GeometricPattern.astro";
         Un espacio de fe, comunidad y <span class="italic">esperanza.</span>
       </h1>
 
-      <p class="mt-6 max-w-lg text-lg leading-relaxed text-muted">
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
         Desde 1999, acompañamos a nuestra comunidad en su crecimiento
         espiritual, educativo y social. Hoy, juntos, construimos el futuro de
         nuestra mezquita.
@@ -57,7 +57,7 @@ import GeometricPattern from "@/components/ui/GeometricPattern.astro";
     </div>
 
     <!-- Contenido visual -->
-    <div class="min-w-0 overflow-hidden rounded-t-[50%_35%] rounded-b-2xl shadow-xl shadow-primary/10">
+    <div class="min-w-0 overflow-hidden rounded-t-[50%_35%] rounded-b-2xl shadow-lg shadow-primary/10 ring-1 ring-primary/10">
       <Image
         src={mezquitaInterior}
         alt="Interior de la mezquita Hamza de Barcelona"

@@ -17,6 +17,10 @@
   --color-accent-dark: #7a5e29;
   --color-accent-light: #e8dcc2;
 
+  /* Accessible focus colors */
+  --color-focus: #7a5e29;
+  --color-focus-inverse: #e8dcc2;
+
   /* Neutral colors */
   --color-background: #f5f1e8;
   --color-surface: #ffffff;
@@ -35,4 +39,13 @@
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+:where(.bg-primary, .bg-primary-dark, .bg-primary-light) {
+  --focus-color: var(--color-focus-inverse);
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-color, var(--color-focus)) !important;
+  outline-offset: 4px;
 }
