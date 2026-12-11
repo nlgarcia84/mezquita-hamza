@@ -14,7 +14,7 @@
 
   /* Accent colors */
   --color-accent: #b89b5e;
-  --color-accent-dark: #92743e;
+  --color-accent-dark: #7a5e29;
   --color-accent-light: #e8dcc2;
 
   /* Neutral colors */
@@ -24,4 +24,15 @@
   --color-foreground: #192320;
   --color-muted: #59665d;
   --color-border: #e4dfd5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

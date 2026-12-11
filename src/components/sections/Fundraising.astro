@@ -2,15 +2,10 @@
 import { fundraising } from "@/data/fundraising";
 import { Heart } from "@lucide/astro";
 import Button from "@/components/ui/Button.astro";
+import { calculateFundraising } from "@/utils/fundraising";
 
-const percentage =
-  fundraising.goal > 0
-    ? (Math.max(0, fundraising.raised) / fundraising.goal) * 100
-    : 0;
-
-const remaining = Math.max(0, fundraising.goal - fundraising.raised);
-
-const progress = Math.min(100, Math.max(0, percentage));
+const { realPercentage, remaining, progress, validRaised, validGoal } =
+  calculateFundraising(fundraising.raised, fundraising.goal);
 
 const currencyFormatter = new Intl.NumberFormat("es-ES", {
   style: "currency",
@@ -18,12 +13,13 @@ const currencyFormatter = new Intl.NumberFormat("es-ES", {
   maximumFractionDigits: 0,
 });
 
-const formattedRaised = currencyFormatter.format(fundraising.raised);
-const formattedGoal = currencyFormatter.format(fundraising.goal);
+const formattedRaised = currencyFormatter.format(validRaised);
+const formattedGoal = currencyFormatter.format(validGoal);
 const formattedRemaining = currencyFormatter.format(remaining);
+
 const formattedPercentage = new Intl.NumberFormat("es-ES", {
   maximumFractionDigits: 1,
-}).format(percentage);
+}).format(realPercentage);
 
 const formattedDate = new Intl.DateTimeFormat("es-ES", {
   day: "numeric",
@@ -34,18 +30,21 @@ const formattedDate = new Intl.DateTimeFormat("es-ES", {
 ---
 
 <section id="fundraising" class="bg-primary text-white">
-  <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:px-8 lg:py-24">
+  <div class="mx-auto grid max-w-7xl items-center gap-8 px-6 py-12 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-20">
     <!-- Columna izquierda: contenido -->
     <div class="min-w-0">
       <div class="flex items-center gap-3">
-        <span class="h-px w-8 bg-accent" aria-hidden="true"></span>
+        <span class="h-px w-8 shrink-0 bg-accent" aria-hidden="true"></span>
+
         <span class="text-xs font-semibold uppercase tracking-widest text-accent">
-          Campaña de recaudación
+          Un futuro para nuestra comunidad
         </span>
       </div>
-      <h2 class="mt-5 font-display text-4xl font-medium leading-tight tracking-tight text-white sm:text-5xl">
+
+      <h2 class="mt-5 font-display text-4xl font-medium leading-[1.1] tracking-tight text-balance text-white sm:text-5xl">
         {fundraising.title}
       </h2>
+
       <p class="mt-6 max-w-lg text-lg leading-relaxed text-white/80">
         {fundraising.description}
       </p>
@@ -53,20 +52,27 @@ const formattedDate = new Intl.DateTimeFormat("es-ES", {
 
     <!-- Columna derecha: recaudación -->
     <div class="min-w-0">
-      <div class="rounded-2xl border border-white/15 bg-white/5 p-6 lg:p-8">
-        <span class="text-xs font-semibold uppercase tracking-widest text-accent">
+      <div class="rounded-2xl border border-white/15 bg-primary-light p-5 shadow-2xl shadow-black/10 sm:p-8">
+        <span class="text-xs font-semibold uppercase tracking-widest text-accent-light">
           Total recaudado
         </span>
 
-        <p class="mt-3 text-4xl font-semibold tabular-nums sm:text-5xl">
+        <p class="mt-3 text-4xl font-bold tracking-tight tabular-nums sm:text-5xl lg:text-6xl">
           {formattedRaised}
         </p>
 
-        <p class="mt-2 text-sm text-white/80">Objetivo: {formattedGoal}</p>
+        <!-- Encabezado del progreso -->
+        <div class="mt-6 flex items-center justify-between gap-2">
+          <p class="text-sm text-white/80">Progreso de la campaña</p>
+
+          <p class="shrink-0 text-sm font-bold text-accent-light tabular-nums">
+            {formattedPercentage} %
+          </p>
+        </div>
 
         <!-- Barra de progreso -->
         <div
-          class="mt-6 h-3 w-full overflow-hidden rounded-full bg-white/15"
+          class="mt-3 h-3 w-full overflow-hidden rounded-full bg-white/15"
           role="progressbar"
           aria-label="Progreso de la campaña de recaudación"
           aria-valuemin={0}
@@ -80,19 +86,39 @@ const formattedDate = new Intl.DateTimeFormat("es-ES", {
           ></div>
         </div>
 
-        <!-- Indicadores de recaudación -->
-        <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <p class="text-sm font-semibold text-accent">
-            {formattedPercentage} % conseguido
-          </p>
+        <!-- Métricas económicas -->
+        <dl class="mt-6 grid grid-cols-2 divide-x divide-white/15">
+          <div class="min-w-0 pr-3 sm:pr-4">
+            <dt class="text-xs font-medium text-white/80">Objetivo</dt>
 
-          <p class="text-sm text-white/80">Faltan {formattedRemaining}</p>
-        </div>
-        <Button href="/donaciones" variant="accent" fullWidth class="mt-6">
+            <dd class="mt-1 text-lg font-semibold tabular-nums sm:text-xl">
+              {formattedGoal}
+            </dd>
+          </div>
+
+          <div class="min-w-0 pl-3 sm:pl-4">
+            <dt class="text-xs font-medium text-white/80">Pendiente</dt>
+
+            <dd class="mt-1 text-lg font-semibold tabular-nums sm:text-xl">
+              {formattedRemaining}
+            </dd>
+          </div>
+        </dl>
+
+        <!-- Llamada a la acción -->
+        <Button
+          href="/donaciones"
+          variant="accent"
+          size="lg"
+          fullWidth
+          class="mt-6"
+        >
           <Heart size={20} aria-hidden="true" />
           Realizar una donación
         </Button>
-        <p class="mt-4 text-center text-xs text-white/60">
+
+        <!-- Fecha de actualización -->
+        <p class="mt-4 text-center text-xs text-white/80">
           Actualizado el
           <time datetime={fundraising.updatedAt}>{formattedDate}</time>
         </p>

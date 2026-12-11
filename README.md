@@ -1,43 +1,109 @@
-# Astro Starter Kit: Minimal
+# Mezquita Hamza
 
-```sh
-npm create astro@latest -- --template minimal
+Sitio web estático de Mezquita Hamza, Barcelona. La Home presenta la identidad visual de la comunidad, su propuesta institucional y el estado de la campaña de recaudación.
+
+## Estado actual
+
+La rama actual contiene la implementación de la Home y el refinamiento F04 del Design System, UX/UI y sección de fundraising.
+
+Incluye:
+
+- Astro 7 con generación estática.
+- TypeScript en modo estricto.
+- Tailwind CSS 4 mediante Vite.
+- Tipografías locales Manrope Variable y Playfair Display Variable.
+- Componentes Astro reutilizables para layout, navegación, Hero, fundraising y botones.
+- Optimización de imágenes locales a WebP durante el build.
+- Navegación móvil accesible con `aria-expanded`, `aria-hidden`, `inert`, cierre con Escape y restauración del foco.
+- Tests unitarios para el cálculo actual de fundraising.
+
+Las páginas institucionales, el blog, donaciones, pagos, horarios, contacto, SEO avanzado y privacidad pertenecen a fases posteriores y todavía no están implementados.
+
+## Requisitos
+
+- Node.js `>=22.23.4`.
+- npm compatible con la versión de Node utilizada.
+
+## Comandos
+
+Ejecutar desde la raíz del proyecto:
+
+```bash
+npm install
+npm run dev
+npm run test
+npm run check
+npm run build
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Para iniciar el servidor Astro en segundo plano, según las convenciones del proyecto:
 
-## 🚀 Project Structure
+```bash
+./node_modules/.bin/astro dev --background
+```
 
-Inside of your Astro project, you'll see the following folders and files:
+El servidor en segundo plano se gestiona con:
+
+```bash
+./node_modules/.bin/astro dev status
+./node_modules/.bin/astro dev logs
+./node_modules/.bin/astro dev stop
+```
+
+## Estructura
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── assets/
+│   ├── images/
+│   └── patterns/
+├── components/
+│   ├── layout/
+│   ├── sections/
+│   └── ui/
+├── data/
+├── layouts/
+├── pages/
+├── styles/
+└── utils/
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+La ruta disponible actualmente es `/`, implementada en `src/pages/index.astro`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Design System
 
-Any static assets, like images, can be placed in the `public/` directory.
+Los tokens principales están definidos en `src/styles/global.css` mediante `@theme`:
 
-## 🧞 Commands
+- Verde institucional: `primary`, `primary-dark`, `primary-light`.
+- Dorado de marca: `accent`, `accent-dark`, `accent-light`.
+- Neutros: `background`, `surface`, `foreground`, `muted` y `border`.
+- Tipografías: `font-sans` y `font-display`.
 
-All commands are run from the root of the project, from a terminal:
+Los componentes utilizan clases Tailwind y mantienen variantes tipadas para botones (`primary`, `secondary`, `accent`, `ghost`) y tamaños (`sm`, `md`, `lg`).
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Accesibilidad
 
-## 👀 Want to learn more?
+La implementación actual incluye estructura semántica, textos alternativos, estados ARIA de navegación, foco visible, objetivos táctiles mínimos y una barra de progreso con nombre accesible y valores ARIA.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+También se aplica una política global para `prefers-reduced-motion`, reduciendo las transiciones y animaciones cuando el usuario lo solicita.
+
+La validación completa WCAG 2.2 AA requiere además pruebas manuales con teclado, lectores de pantalla y navegadores reales.
+
+## Testing y calidad
+
+Antes de abrir una revisión o integrar cambios, ejecutar:
+
+```bash
+npm run test
+npm run check
+npm run build
+```
+
+No se deben modificar los datos de fundraising ni su función de cálculo sin actualizar previamente la estrategia de pruebas y obtener autorización del propietario del proyecto.
+
+## Alcance futuro
+
+Quedan fuera del estado actual las páginas institucionales, routing completo, Content Collections para el blog, donaciones, Stripe, Santander, MAWAQIT, formulario de contacto, SEO avanzado, privacidad y lanzamiento.
+
+Estas funcionalidades deben implementarse en fases independientes, manteniendo el Design System y los contratos de accesibilidad existentes.
