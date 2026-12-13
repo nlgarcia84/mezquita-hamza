@@ -1,0 +1,22 @@
+---
+import BlogGrid from "@/components/blog/BlogGrid.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import { getCollection } from "astro:content";
+
+const posts = await getCollection("blog");
+const publishedPosts = posts.filter((post) => post.data.published);
+publishedPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<MainLayout
+  title="Blog | Masjid Hamza Barcelona"
+  description="Descubre artículos sobre el Islam, reflexiones, noticias y actividades de la comunidad musulmana de Masjid Hamza, en el barrio del Clot de Barcelona."
+>
+  <PageHeader
+    eyebrow="Masjid Hamza · Barcelona"
+    title="Conocimiento, fe y comunidad"
+    description="Un espacio para compartir reflexiones, conocimiento y noticias de la comunidad de Masjid Hamza."
+  />
+  <BlogGrid posts={publishedPosts} />
+</MainLayout>
