@@ -1,0 +1,46 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { date, author, category } = post.data;
+const formattedDate = new Intl.DateTimeFormat("es-ES", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(date);
+---
+
+<MainLayout title={post.data.title} description={post.data.description}>
+  <div class="bg-surface-warm">
+    <div class="mx-auto max-w-4xl px-6 py-12 lg:px-8 lg:py-20">
+      <a
+        href="/blog"
+        class="inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-primary transition-colors duration-200 hover:text-primary-light focus-visible:outline-2 focus-visible:outline-offset-4"
+      >
+        <span aria-hidden="true">←</span>
+        <span class="ml-2">Volver al blog</span>
+      </a>
+
+      <header class="mt-12 border-b border-border pb-10 sm:mt-16">
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent-dark">
+          {category}
+        </p>
+        <div class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted">
+          <span>Por {author}</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={date.toISOString().slice(0, 10)}>{formattedDate}</time>
+        </div>
+      </header>
+
+      <article class="blog-content mt-10 sm:mt-14">
+        <slot />
+      </article>
+    </div>
+  </div>
+</MainLayout>

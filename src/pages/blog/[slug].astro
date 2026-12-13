@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import BlogLayout from "@/layouts/BlogLayout.astro";
+
+export async function getStaticPaths() {
+  // Obtenemos todos los artículos
+  const posts = await getCollection("blog");
+
+  // Descartamos los no publicados
+  const publishedPosts = posts.filter((post) => post.data.published);
+
+  // Transforma cada artículo en un objeto que Astro necesita.
+  return publishedPosts.map((publishedPost) => {
+    return {
+      // ¿Qué URL creo?
+      params: {
+        slug: publishedPost.id,
+      },
+
+      // ¿Qué datos entrego a esa página?
+      props: {
+        post: publishedPost,
+      },
+    };
+  });
+}
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BlogLayout post={post}>
+  <Content />
+</BlogLayout>
