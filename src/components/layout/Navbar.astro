@@ -22,7 +22,10 @@ const navLinks: NavLink[] = [
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 ---
 
-<header class="relative z-50 border-b border-border/70 bg-surface">
+<header
+  id="site-header"
+  class="sticky top-0 z-50 border-b border-border/70 bg-surface transition-[background-color,box-shadow,backdrop-filter] duration-300 motion-reduce:transition-none"
+>
   <!-- Barra institucional -->
   <div class="hidden bg-primary text-white md:block">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5 text-xs font-medium lg:px-8">
@@ -183,5 +186,19 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
         syncMenuState(false);
       }
     });
+  }
+
+  const siteHeader = document.getElementById("site-header");
+
+  if (siteHeader) {
+    const syncHeaderState = () => {
+      siteHeader.classList.toggle("bg-surface/90", window.scrollY > 24);
+      siteHeader.classList.toggle("backdrop-blur-md", window.scrollY > 24);
+      siteHeader.classList.toggle("shadow-lg", window.scrollY > 24);
+      siteHeader.classList.toggle("shadow-primary/10", window.scrollY > 24);
+    };
+
+    syncHeaderState();
+    window.addEventListener("scroll", syncHeaderState, { passive: true });
   }
 </script>
