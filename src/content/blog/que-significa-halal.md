@@ -4,6 +4,8 @@ description: "Qué quiere decir halal, qué comida no toman los musulmanes y có
 date: 2026-12-13
 author: "Equipo Mezquita Hamza"
 category: "Conociendo el Islam"
+image: "../../assets/images/blog/que-significa-halal.png"
+imageAlt: "Mesa con diferentes alimentos halal"
 published: true
 ---
 

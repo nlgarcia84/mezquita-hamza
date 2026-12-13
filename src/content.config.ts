@@ -2,22 +2,24 @@
 // nuestro contenido.
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
-import { defineCollection } from "astro:content";
+import { defineCollection, type SchemaContext } from "astro:content";
 
 // Valida los metadatos con Zod
-const blogSchema = z.object({
-  title: z.string(),
-  description: z.string(),
-  date: z.coerce.date(),
-  author: z.string(),
-  category: z.string(),
-  image: z.string().optional(),
-  published: z.boolean().default(false),
-});
+const blogSchema = ({ image }: SchemaContext) =>
+  z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    author: z.string(),
+    category: z.string(),
+    image: image().optional(),
+    imageAlt: z.string().optional(),
+    published: z.boolean().default(false),
+  });
 
 // Localiza los archivos md con glob (Loader)
 const blogLoader = glob({
-  // "**"" - cualquier profundidad
+  // "**" - cualquier profundidad
   // "*" - cualquier nombre del archivo dentro del directorio
   // Extensión Markdown
   pattern: "**/*.md",
