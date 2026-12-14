@@ -2,14 +2,28 @@
 import { fundraising } from "@/data/fundraising";
 import { Heart } from "@lucide/astro";
 import Button from "@/components/ui/Button.astro";
+import Countdown from "@/components/sections/Countdown.astro";
 import { calculateFundraising } from "@/utils/fundraising";
+import { getDictionary } from "@/i18n/utils";
+import { getAvailableLocalizedPath, getFallbackPath } from "@/i18n/routes";
+import type { Locale } from "@/i18n/types";
 
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dictionary = getDictionary(locale);
+const localizedPath = (href: string) =>
+  getAvailableLocalizedPath(href, locale) ?? getFallbackPath(href);
+const { currency, updatedAt, raised, goal, deadline } = fundraising;
 const { realPercentage, remaining, progress, validRaised, validGoal } =
-  calculateFundraising(fundraising.raised, fundraising.goal);
+  calculateFundraising(raised, goal);
+const formatterLocale = locale === "ca" ? "ca-ES" : locale === "ar" ? "ar" : "es-ES";
 
-const currencyFormatter = new Intl.NumberFormat("es-ES", {
+const currencyFormatter = new Intl.NumberFormat(formatterLocale, {
   style: "currency",
-  currency: fundraising.currency,
+  currency,
   maximumFractionDigits: 0,
 });
 
@@ -17,16 +31,16 @@ const formattedRaised = currencyFormatter.format(validRaised);
 const formattedGoal = currencyFormatter.format(validGoal);
 const formattedRemaining = currencyFormatter.format(remaining);
 
-const formattedPercentage = new Intl.NumberFormat("es-ES", {
-  maximumFractionDigits: 1,
+const formattedPercentage = new Intl.NumberFormat(formatterLocale, {
+  maximumFractionDigits: 2,
 }).format(realPercentage);
 
-const formattedDate = new Intl.DateTimeFormat("es-ES", {
+const formattedDate = new Intl.DateTimeFormat(formatterLocale, {
   day: "numeric",
   month: "long",
   year: "numeric",
   timeZone: "UTC",
-}).format(new Date(fundraising.updatedAt));
+}).format(new Date(updatedAt));
 ---
 
 <section id="fundraising" class="bg-primary text-white">
@@ -37,16 +51,16 @@ const formattedDate = new Intl.DateTimeFormat("es-ES", {
         <span class="h-px w-8 shrink-0 bg-accent" aria-hidden="true"></span>
 
         <span class="text-xs font-semibold uppercase tracking-widest text-accent">
-          Un futuro para nuestra comunidad
+          {dictionary.home.fundraising.eyebrow}
         </span>
       </div>
 
       <h2 class="mt-5 font-display text-4xl font-medium leading-[1.1] tracking-tight text-balance text-white sm:text-5xl">
-        {fundraising.title}
+        {dictionary.home.fundraising.title}
       </h2>
 
       <p class="mt-6 max-w-lg text-lg leading-relaxed text-white/80">
-        {fundraising.description}
+        {dictionary.home.fundraising.description}
       </p>
     </div>
 
@@ -54,7 +68,7 @@ const formattedDate = new Intl.DateTimeFormat("es-ES", {
     <div class="min-w-0">
       <div class="rounded-xl border border-white/20 bg-primary-light p-6 shadow-lg shadow-black/10 sm:p-8">
         <span class="text-xs font-semibold uppercase tracking-widest text-accent-light">
-          Total recaudado
+          {dictionary.home.fundraising.totalRaised}
         </span>
 
         <p class="mt-3 text-4xl font-bold tracking-tight tabular-nums sm:text-5xl lg:text-6xl">
@@ -63,7 +77,7 @@ const formattedDate = new Intl.DateTimeFormat("es-ES", {
 
         <!-- Encabezado del progreso -->
         <div class="mt-6 flex items-center justify-between gap-2">
-          <p class="text-sm text-white/80">Progreso de la campaña</p>
+          <p class="text-sm text-white/80">{dictionary.home.fundraising.progressLabel}</p>
 
           <p class="shrink-0 text-sm font-bold text-accent-light tabular-nums">
             {formattedPercentage} %
@@ -74,30 +88,33 @@ const formattedDate = new Intl.DateTimeFormat("es-ES", {
         <div
           class="mt-3 h-3 w-full overflow-hidden rounded-full bg-white/15"
           role="progressbar"
-          aria-label="Progreso de la campaña de recaudación"
+          aria-label={dictionary.home.fundraising.progressAriaLabel}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={progress}
-          aria-valuetext={`${formattedPercentage} % recaudado`}
+          aria-valuetext={`${formattedPercentage} ${dictionary.home.fundraising.progressAriaSuffix}`}
         >
           <div
-            class="h-full rounded-full bg-accent"
+            id="fundraising-progress-fill"
+            class="h-full rounded-full bg-accent transition-[width] ease-out duration-[1500ms] motion-reduce:transition-none"
             style={{ width: `${progress}%` }}
           ></div>
         </div>
 
+        <Countdown locale={locale} deadline={deadline} />
+
         <!-- Métricas económicas -->
         <dl class="mt-6 grid grid-cols-2 divide-x divide-white/15">
-          <div class="min-w-0 pr-3 sm:pr-4">
-            <dt class="text-xs font-medium text-white/80">Objetivo</dt>
+          <div class="min-w-0 pe-3 sm:pe-4">
+            <dt class="text-xs font-medium text-white/80">{dictionary.home.fundraising.goal}</dt>
 
             <dd class="mt-1 text-lg font-semibold tabular-nums sm:text-xl">
               {formattedGoal}
             </dd>
           </div>
 
-          <div class="min-w-0 pl-3 sm:pl-4">
-            <dt class="text-xs font-medium text-white/80">Pendiente</dt>
+          <div class="min-w-0 ps-3 sm:ps-4">
+            <dt class="text-xs font-medium text-white/80">{dictionary.home.fundraising.remaining}</dt>
 
             <dd class="mt-1 text-lg font-semibold tabular-nums sm:text-xl">
               {formattedRemaining}
@@ -107,22 +124,52 @@ const formattedDate = new Intl.DateTimeFormat("es-ES", {
 
         <!-- Llamada a la acción -->
         <Button
-          href="/donaciones"
+          href={localizedPath("/donaciones")}
           variant="accent"
           size="lg"
           fullWidth
           class="mt-6"
         >
           <Heart size={20} aria-hidden="true" />
-          Realizar una donación
+          {dictionary.home.fundraising.donateCta}
         </Button>
 
         <!-- Fecha de actualización -->
         <p class="mt-4 text-center text-xs text-white/80">
-          Actualizado el
-          <time datetime={fundraising.updatedAt}>{formattedDate}</time>
+          {dictionary.home.fundraising.updatedPrefix}{" "}
+          <time datetime={updatedAt}>{formattedDate}</time>
         </p>
       </div>
     </div>
   </div>
 </section>
+
+<script define:vars={{ progress }}>
+  const progressFill = document.getElementById("fundraising-progress-fill");
+
+  if (
+    progressFill &&
+    "IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    let hasAnimated = false;
+    progressFill.style.width = "0%";
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (hasAnimated || !entries.some((entry) => entry.isIntersecting)) {
+          return;
+        }
+
+        hasAnimated = true;
+        observer.disconnect();
+        requestAnimationFrame(() => {
+          progressFill.style.width = `${progress}%`;
+        });
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(progressFill);
+  }
+</script>

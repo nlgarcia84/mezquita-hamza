@@ -1,0 +1,10 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import DonationsPage from "@/components/pages/DonationsPage.astro";
+import { getDictionary, getLocale } from "@/i18n/utils";
+const locale = getLocale(Astro.currentLocale);
+const dictionary = getDictionary(locale);
+---
+<MainLayout title={dictionary.donations.metaTitle} description={dictionary.donations.metaDescription}>
+  <DonationsPage locale={locale} />
+</MainLayout>

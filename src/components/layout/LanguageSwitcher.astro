@@ -1,0 +1,144 @@
+---
+import { ChevronDown, Globe } from "@lucide/astro";
+import { localeConfig, locales } from "@/i18n/config";
+import { getDictionary } from "@/i18n/utils";
+import { getAvailableLocalizedPath } from "@/i18n/routes";
+import type { Locale } from "@/i18n/types";
+
+interface Props {
+  locale: Locale;
+  mobile?: boolean;
+  localizedPaths?: Partial<Record<Locale, string>>;
+}
+
+const { locale, mobile = false, localizedPaths } = Astro.props;
+const dictionary = getDictionary(locale);
+const currentPath = Astro.url.pathname;
+const languageOptions = locales.map((targetLocale) => ({
+  locale: targetLocale,
+  label: localeConfig[targetLocale].label,
+  path: localizedPaths?.[targetLocale] ?? getAvailableLocalizedPath(currentPath, targetLocale),
+  isCurrent: targetLocale === locale,
+}));
+---
+
+<details
+  data-language-switcher
+  class:list={["group", mobile ? "w-full" : "relative"]}
+>
+  <summary
+    class:list={[
+      "flex min-h-11 min-w-32 cursor-pointer list-none items-center justify-between gap-3 rounded-lg border border-primary bg-surface px-4 py-2.5 text-sm font-medium text-primary transition-[background-color,border-color,box-shadow] duration-200 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus group-open:bg-primary/5 group-open:shadow-sm [&::-webkit-details-marker]:hidden motion-reduce:transition-none",
+      mobile ? "w-full" : "",
+    ]}
+    aria-label={dictionary.common.languageSelector}
+  >
+    <span class="flex min-w-0 items-center gap-2">
+      <Globe size={16} class="shrink-0 text-primary" aria-hidden="true" />
+      <span class="truncate">{localeConfig[locale].label}</span>
+    </span>
+    <ChevronDown
+      size={16}
+      class="shrink-0 text-primary transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+      aria-hidden="true"
+    />
+  </summary>
+
+  <div
+    class:list={[
+      "z-30 mt-2 rounded-md border border-border bg-surface p-1.5 shadow-lg shadow-primary/10",
+      mobile ? "w-full" : "absolute end-0 top-full min-w-36",
+    ]}
+  >
+    <ul class="grid gap-1" aria-label={dictionary.common.languageSelector}>
+      {languageOptions.map((option) => (
+        <li>
+          {option.path && !option.isCurrent ? (
+            <a
+              href={option.path}
+              lang={option.locale}
+              hreflang={option.locale}
+              class="flex min-h-11 items-center rounded-sm px-3 text-sm text-primary transition-colors duration-200 hover:bg-background hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
+            >
+              {option.label}
+            </a>
+          ) : (
+            <span
+              class:list={[
+                "flex min-h-11 items-center rounded-sm border-s-2 px-3 text-sm",
+                option.isCurrent
+                  ? "border-accent bg-accent-light font-semibold text-primary"
+                  : "border-transparent text-muted/60",
+              ]}
+              aria-current={option.isCurrent ? "true" : undefined}
+              aria-disabled={!option.path ? "true" : undefined}
+              title={!option.path ? dictionary.common.unavailableLanguage : undefined}
+            >
+              {option.label}
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</details>
+
+<script>
+  const languageSwitchers = Array.from(
+    document.querySelectorAll<HTMLDetailsElement>("[data-language-switcher]"),
+  );
+
+  if (languageSwitchers.length > 0) {
+    const closeSwitcher = (switcher: HTMLDetailsElement, restoreFocus = false) => {
+      switcher.open = false;
+
+      if (restoreFocus) {
+        switcher.querySelector<HTMLElement>("summary")?.focus();
+      }
+    };
+
+    const closeOtherSwitchers = (current: HTMLDetailsElement) => {
+      languageSwitchers.forEach((switcher) => {
+        if (switcher !== current && switcher.open) {
+          closeSwitcher(switcher);
+        }
+      });
+    };
+
+    languageSwitchers.forEach((switcher) => {
+      switcher.addEventListener("toggle", () => {
+        if (switcher.open) {
+          closeOtherSwitchers(switcher);
+        }
+      });
+
+      switcher.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          closeSwitcher(switcher);
+        });
+      });
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      const target = event.target;
+
+      if (!(target instanceof Node)) return;
+
+      languageSwitchers.forEach((switcher) => {
+        if (switcher.open && !switcher.contains(target)) {
+          closeSwitcher(switcher);
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+
+      const openSwitcher = languageSwitchers.find((switcher) => switcher.open);
+
+      if (openSwitcher) {
+        closeSwitcher(openSwitcher, true);
+      }
+    });
+  }
+</script>

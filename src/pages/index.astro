@@ -1,13 +1,15 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
-import Hero from "@/components/sections/Hero.astro";
-import Fundraising from "@/components/sections/Fundraising.astro";
+import HomePage from "@/components/pages/HomePage.astro";
+import { getDictionary, getLocale } from "@/i18n/utils";
+
+const locale = getLocale(Astro.currentLocale);
+const dictionary = getDictionary(locale);
 ---
 
 <MainLayout
-  title="Masjid Hamza | Barcelona"
-  description="Mezquita Hamza, al servicio de la comunidad desde 1999."
+  title={dictionary.home.metaTitle}
+  description={dictionary.home.metaDescription}
 >
-  <Hero />
-  <Fundraising />
+  <HomePage locale={locale} />
 </MainLayout>

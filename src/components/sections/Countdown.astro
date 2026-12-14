@@ -1,0 +1,104 @@
+---
+import { fundraising } from "@/data/fundraising";
+import { getDictionary } from "@/i18n/utils";
+import type { Locale } from "@/i18n/types";
+
+interface Props {
+  locale: Locale;
+  deadline?: string;
+}
+
+const { locale, deadline = fundraising.deadline } = Astro.props;
+const dictionary = getDictionary(locale);
+---
+
+<section
+  class="mt-5 border-y border-white/15 py-3 text-white sm:py-4"
+  data-countdown
+  data-deadline={deadline}
+  aria-labelledby="countdown-label"
+>
+  <p id="countdown-label" class="text-center text-xs font-medium tracking-wide text-white/75">
+    {dictionary.countdown.label}
+  </p>
+
+  <dl class="mt-3 grid grid-cols-4">
+      <div class="min-w-0 border-s border-accent/50 px-1 text-center first:border-s-0 sm:px-2">
+        <dd data-countdown-days class="font-sans text-2xl font-semibold leading-none tabular-nums sm:text-3xl">00</dd>
+        <dt class="mt-1 whitespace-nowrap text-[0.55rem] font-medium uppercase tracking-[0.12em] text-white/65 sm:text-[0.6rem]">{dictionary.countdown.days}</dt>
+      </div>
+      <div class="min-w-0 border-s border-accent/50 px-1 text-center first:border-s-0 sm:px-2">
+        <dd data-countdown-hours class="font-sans text-2xl font-semibold leading-none tabular-nums sm:text-3xl">00</dd>
+        <dt class="mt-1 whitespace-nowrap text-[0.55rem] font-medium uppercase tracking-[0.12em] text-white/65 sm:text-[0.6rem]">{dictionary.countdown.hours}</dt>
+      </div>
+      <div class="min-w-0 border-s border-accent/50 px-1 text-center first:border-s-0 sm:px-2">
+        <dd data-countdown-minutes class="font-sans text-2xl font-semibold leading-none tabular-nums sm:text-3xl">00</dd>
+        <dt class="mt-1 whitespace-nowrap text-[0.55rem] font-medium uppercase tracking-[0.12em] text-white/65 sm:text-[0.6rem]">{dictionary.countdown.minutes}</dt>
+      </div>
+      <div class="min-w-0 border-s border-accent/50 px-1 text-center first:border-s-0 sm:px-2">
+        <dd data-countdown-seconds class="font-sans text-2xl font-semibold leading-none tabular-nums sm:text-3xl">00</dd>
+        <dt class="mt-1 whitespace-nowrap text-[0.55rem] font-medium uppercase tracking-[0.12em] text-white/65 sm:text-[0.6rem]">{dictionary.countdown.seconds}</dt>
+      </div>
+  </dl>
+
+  <p class="sr-only hidden" data-countdown-expired role="status" aria-live="polite">
+    {dictionary.countdown.expired}
+  </p>
+</section>
+
+<script>
+  const countdowns = document.querySelectorAll<HTMLElement>("[data-countdown]");
+
+  countdowns.forEach((countdown) => {
+    const deadline = Date.parse(countdown.dataset.deadline ?? "");
+    const days = countdown.querySelector<HTMLElement>("[data-countdown-days]");
+    const hours = countdown.querySelector<HTMLElement>("[data-countdown-hours]");
+    const minutes = countdown.querySelector<HTMLElement>("[data-countdown-minutes]");
+    const seconds = countdown.querySelector<HTMLElement>("[data-countdown-seconds]");
+    const expiredMessage = countdown.querySelector<HTMLElement>("[data-countdown-expired]");
+    let intervalId: number | undefined;
+
+    const clearTimer = () => {
+      if (intervalId !== undefined) {
+        window.clearInterval(intervalId);
+        intervalId = undefined;
+      }
+    };
+
+    const setValue = (element: HTMLElement | null, value: number) => {
+      if (element) {
+        element.textContent = String(value).padStart(2, "0");
+      }
+    };
+
+    const update = () => {
+      const remaining = deadline - Date.now();
+
+      if (!Number.isFinite(remaining) || remaining <= 0) {
+        setValue(days, 0);
+        setValue(hours, 0);
+        setValue(minutes, 0);
+        setValue(seconds, 0);
+        expiredMessage?.classList.remove("hidden");
+        clearTimer();
+        return;
+      }
+
+      const totalSeconds = Math.floor(remaining / 1000);
+      const totalMinutes = Math.floor(totalSeconds / 60);
+      const totalHours = Math.floor(totalMinutes / 60);
+
+      setValue(days, Math.floor(totalHours / 24));
+      setValue(hours, totalHours % 24);
+      setValue(minutes, totalMinutes % 60);
+      setValue(seconds, totalSeconds % 60);
+    };
+
+    update();
+
+    if (Number.isFinite(deadline) && deadline > Date.now()) {
+      intervalId = window.setInterval(update, 1000);
+      window.addEventListener("pagehide", clearTimer, { once: true });
+    }
+  });
+</script>

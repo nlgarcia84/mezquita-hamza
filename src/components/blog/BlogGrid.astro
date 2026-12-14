@@ -1,34 +1,37 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import BlogCard from "@/components/blog/BlogCard.astro";
+import { getDictionary } from "@/i18n/utils";
+import type { Locale } from "@/i18n/types";
 
 interface Props {
   posts: CollectionEntry<"blog">[];
+  locale: Locale;
 }
 
-const { posts } = Astro.props;
+const { posts, locale } = Astro.props;
+const dictionary = getDictionary(locale);
 ---
 
 {posts.length > 0 ? (
-  <section class="bg-surface-warm" aria-label="Artículos del blog">
+  <section class="bg-surface-warm" aria-label={dictionary.blog.articlesLabel}>
     <div class="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-5 px-4 pb-16 pt-6 sm:grid-cols-2 sm:gap-6 sm:px-6 lg:grid-cols-3 lg:gap-7 lg:px-8 lg:pb-24 lg:pt-10">
       {posts.map((post) => (
-        <BlogCard post={post} />
+        <BlogCard post={post} locale={locale} />
       ))}
     </div>
   </section>
 ) : (
-  <section class="bg-surface-warm" aria-label="Blog sin artículos">
+  <section class="bg-surface-warm" aria-label={dictionary.blog.emptyTitle}>
     <div class="mx-auto max-w-2xl px-6 py-20 text-center lg:px-8 lg:py-28">
       <p class="text-xs font-semibold uppercase tracking-widest text-accent-dark">
-        Próximamente
+        {dictionary.blog.emptyEyebrow}
       </p>
       <h2 class="mt-4 font-display text-3xl font-medium leading-tight text-primary sm:text-4xl">
-        Estamos preparando nuevos contenidos.
+        {dictionary.blog.emptyTitle}
       </h2>
       <p class="mt-6 text-lg leading-relaxed text-muted">
-        El blog reunirá reflexiones, conocimiento y noticias de la comunidad
-        cuando haya artículos publicados.
+        {dictionary.blog.emptyDescription}
       </p>
     </div>
   </section>

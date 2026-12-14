@@ -1,14 +1,22 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
 import type { CollectionEntry } from "astro:content";
+import { getDictionary } from "@/i18n/utils";
+import { getLocalizedPath } from "@/i18n/routes";
+import type { BlogLocalizedPaths } from "@/utils/blog";
+import type { Locale } from "@/i18n/types";
 
 interface Props {
   post: CollectionEntry<"blog">;
+  locale: Locale;
+  localizedPaths: BlogLocalizedPaths;
 }
 
-const { post } = Astro.props;
+const { post, locale, localizedPaths } = Astro.props;
+const dictionary = getDictionary(locale);
 const { date, author, category } = post.data;
-const formattedDate = new Intl.DateTimeFormat("es-ES", {
+const formatterLocale = locale === "ca" ? "ca-ES" : locale === "ar" ? "ar" : "es-ES";
+const formattedDate = new Intl.DateTimeFormat(formatterLocale, {
   day: "numeric",
   month: "long",
   year: "numeric",
@@ -16,23 +24,30 @@ const formattedDate = new Intl.DateTimeFormat("es-ES", {
 }).format(date);
 ---
 
-<MainLayout title={post.data.title} description={post.data.description}>
+<MainLayout
+  title={post.data.title}
+  description={post.data.description}
+  localizedPaths={localizedPaths}
+>
   <div class="bg-surface-warm">
     <div class="mx-auto max-w-4xl px-6 py-12 lg:px-8 lg:py-20">
       <a
-        href="/blog"
+        href={localizedPaths[locale] ?? getLocalizedPath("/blog", locale)}
         class="inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-primary transition-colors duration-200 hover:text-primary-light focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         <span aria-hidden="true">←</span>
-        <span class="ml-2">Volver al blog</span>
+        <span class="ms-2">{dictionary.blog.backToBlog}</span>
       </a>
 
       <header class="mt-12 border-b border-border pb-10 sm:mt-16">
         <p class="text-xs font-semibold uppercase tracking-widest text-accent-dark">
           {category}
         </p>
+        <h1 class="mt-4 font-display text-4xl font-medium leading-tight tracking-tight text-primary sm:text-5xl">
+          {post.data.title}
+        </h1>
         <div class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted">
-          <span>Por {author}</span>
+          <span>{dictionary.blog.by} {author}</span>
           <span aria-hidden="true">·</span>
           <time datetime={date.toISOString().slice(0, 10)}>{formattedDate}</time>
         </div>

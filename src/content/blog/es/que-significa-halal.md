@@ -1,15 +1,15 @@
 ---
+locale: es
+translationKey: halal-guide
 title: "¿Qué significa «halal»? Guía sencilla para no musulmanes"
 description: "Qué quiere decir halal, qué comida no toman los musulmanes y cómo invitar a cenar a un amigo musulmán sin preocuparte."
 date: 2026-12-13
 author: "Equipo Mezquita Hamza"
 category: "Conociendo el Islam"
-image: "../../assets/images/blog/que-significa-halal.png"
+image: "../../../assets/images/blog/que-significa-halal.png"
 imageAlt: "Mesa con diferentes alimentos halal"
 published: true
 ---
-
-# ¿Qué significa «halal»? Guía sencilla para no musulmanes
 
 Lo ves en carnicerías, en restaurantes y en algunos productos del supermercado: «halal». Pero ¿qué significa exactamente?
 

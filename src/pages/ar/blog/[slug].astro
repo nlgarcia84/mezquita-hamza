@@ -1,0 +1,34 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import BlogArticlePage from "@/components/pages/BlogArticlePage.astro";
+import {
+  getBlogLocalizedPaths,
+  getPublishedBlogPosts,
+  type BlogLocalizedPaths,
+} from "@/utils/blog";
+import { getBlogSlug, type BlogTranslationKey } from "@/i18n/routes";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  const publishedPosts = getPublishedBlogPosts(posts, "ar");
+
+  return publishedPosts.map((post) => ({
+    params: {
+      slug: getBlogSlug(post.data.translationKey as BlogTranslationKey, "ar"),
+    },
+    props: {
+      post,
+      localizedPaths: getBlogLocalizedPaths(posts, post.data.translationKey),
+    },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  localizedPaths: BlogLocalizedPaths;
+}
+
+const { post, localizedPaths } = Astro.props;
+---
+
+<BlogArticlePage locale="ar" post={post} localizedPaths={localizedPaths} />

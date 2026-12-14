@@ -1,0 +1,15 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import HomePage from "@/components/pages/HomePage.astro";
+import { getDictionary, getLocale } from "@/i18n/utils";
+
+const locale = getLocale(Astro.currentLocale);
+const dictionary = getDictionary(locale);
+---
+
+<MainLayout
+  title={dictionary.home.metaTitle}
+  description={dictionary.home.metaDescription}
+>
+  <HomePage locale={locale} />
+</MainLayout>

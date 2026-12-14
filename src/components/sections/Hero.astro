@@ -4,6 +4,18 @@ import mezquitaInterior from "@/assets/images/mezquita-interior.png";
 import { ArrowRight, Heart } from "@lucide/astro";
 import Button from "@/components/ui/Button.astro";
 import GeometricPattern from "@/components/ui/GeometricPattern.astro";
+import { getDictionary } from "@/i18n/utils";
+import { getAvailableLocalizedPath, getFallbackPath } from "@/i18n/routes";
+import type { Locale } from "@/i18n/types";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dictionary = getDictionary(locale);
+const localizedPath = (href: string) =>
+  getAvailableLocalizedPath(href, locale) ?? getFallbackPath(href);
 ---
 
 <section class="relative isolate overflow-hidden bg-surface-warm">
@@ -11,56 +23,58 @@ import GeometricPattern from "@/components/ui/GeometricPattern.astro";
   <GeometricPattern class="inset-0 z-0 opacity-[0.06]" />
 
   <!-- Contenedor principal -->
-  <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-6 py-14 lg:grid-cols-2 lg:gap-20 lg:px-8 lg:py-24">
+  <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-6 py-[3.25rem] lg:grid-cols-2 lg:gap-20 lg:px-8 lg:py-[5.5rem]">
     <!-- Contenido textual -->
-    <div class="min-w-0">
+    <div class="hero-enter min-w-0">
       <div class="flex items-center gap-3">
         <span class="h-px w-8 bg-accent" aria-hidden="true"></span>
 
         <span class="text-xs font-semibold uppercase tracking-widest text-accent-dark">
-          Barcelona · Desde 1999
+          {dictionary.home.hero.eyebrow}
         </span>
       </div>
 
-      <h1 class="mt-5 font-display text-4xl font-medium leading-[1.1] tracking-tight text-balance text-primary sm:text-5xl lg:text-6xl">
-        Un espacio de fe, comunidad y <span class="italic">esperanza.</span>
+      <h1 class="mt-5 font-display text-4xl font-medium leading-[1.08] tracking-tight text-balance text-primary sm:text-5xl lg:text-[4rem]">
+        {dictionary.home.hero.titleBefore} <span class="italic">{dictionary.home.hero.titleEmphasis}</span>
       </h1>
 
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-        Desde 1999, acompañamos a nuestra comunidad en su crecimiento
-        espiritual, educativo y social. Hoy, juntos, construimos el futuro de
-        nuestra mezquita.
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-foreground">
+        {dictionary.home.hero.description}
       </p>
 
       <!-- Acciones principales -->
       <div class="mt-8 flex flex-wrap items-center gap-4">
         <Button
-          href="/donaciones"
+          href={localizedPath("/donaciones")}
           variant="primary"
           size="lg"
-          class="w-full sm:w-auto"
+          class="w-full transition-[color,background-color,transform] duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 sm:w-auto"
         >
           <Heart size={18} aria-hidden="true" />
-          Apoya nuestro proyecto
+          {dictionary.home.hero.donateCta}
         </Button>
 
         <Button
-          href="/nosotros"
+          href={localizedPath("/nosotros")}
           variant="ghost"
           size="lg"
-          class="w-full sm:w-auto"
+          class="w-full transition-[color,background-color,transform] duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 sm:w-auto"
         >
-          Nuestra historia
-          <ArrowRight size={16} aria-hidden="true" />
+          {dictionary.home.hero.historyCta}
+          <ArrowRight
+            size={16}
+            class={locale === "ar" ? "rotate-180" : undefined}
+            aria-hidden="true"
+          />
         </Button>
       </div>
     </div>
 
     <!-- Contenido visual -->
-    <div class="min-w-0 overflow-hidden rounded-t-[50%_35%] rounded-b-2xl shadow-lg shadow-primary/10 ring-1 ring-primary/10">
+    <div class="hero-enter hero-enter-delay min-w-0 overflow-hidden rounded-t-[50%_35%] rounded-b-2xl shadow-lg shadow-primary/10 ring-1 ring-primary/10">
       <Image
         src={mezquitaInterior}
-        alt="Interior de la mezquita Hamza de Barcelona"
+        alt={dictionary.home.hero.imageAlt}
         class="aspect-[4/5] w-full object-cover"
         format="webp"
         quality={85}
@@ -70,3 +84,32 @@ import GeometricPattern from "@/components/ui/GeometricPattern.astro";
     </div>
   </div>
 </section>
+
+<style>
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-enter {
+    animation: hero-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-enter-delay {
+    animation-delay: 100ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-enter,
+    .hero-enter-delay {
+      animation: none;
+    }
+  }
+</style>

@@ -3,29 +3,75 @@ import "@/styles/global.css";
 import Navbar from "@/components/layout/Navbar.astro";
 import Footer from "@/components/layout/Footer.astro";
 import BackToTop from "@/components/layout/BackToTop.astro";
+import { defaultLocale, localeConfig, locales } from "@/i18n/config";
+import { getAvailableLocalizedPath } from "@/i18n/routes";
+import { getLocale } from "@/i18n/utils";
+import type { Locale } from "@/i18n/types";
 interface Props {
   title: string;
   description: string;
+  localizedPaths?: Partial<Record<Locale, string>>;
 }
-const { title, description } = Astro.props;
+const { title, description, localizedPaths } = Astro.props;
+
+const locale = getLocale(Astro.currentLocale);
+const currentPath = Astro.url.pathname;
+const seoPath = (path: string) =>
+  path === "/" || path.endsWith("/") ? path : `${path}/`;
+const canonicalUrl = new URL(seoPath(currentPath), Astro.site ?? Astro.url);
+const alternateLinks = locales.flatMap((targetLocale) => {
+  const path = localizedPaths?.[targetLocale] ?? getAvailableLocalizedPath(currentPath, targetLocale);
+
+  return path
+    ? [{ locale: targetLocale, href: new URL(seoPath(path), Astro.site ?? Astro.url).toString() }]
+    : [];
+});
+const defaultAlternate = alternateLinks.find(
+  (alternate) => alternate.locale === defaultLocale,
+);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale} dir={localeConfig[locale].direction}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl.toString()} />
+    {alternateLinks.map((alternate) => (
+      <link
+        rel="alternate"
+        hreflang={localeConfig[alternate.locale].hreflang}
+        href={alternate.href}
+      />
+    ))}
+    {defaultAlternate && (
+      <link rel="alternate" hreflang="x-default" href={defaultAlternate.href} />
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Masjid Hamza" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl.toString()} />
+    <meta property="og:locale" content={localeConfig[locale].ogLocale} />
+    {alternateLinks
+      .filter((alternate) => alternate.locale !== locale)
+      .map((alternate) => (
+        <meta
+          property="og:locale:alternate"
+          content={localeConfig[alternate.locale].ogLocale}
+        />
+      ))}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <title>{title}</title>
   </head>
   <body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
-    <Navbar />
+    <Navbar locale={locale} localizedPaths={localizedPaths} />
     <main class="flex-1">
       <slot />
     </main>
-    <Footer />
-    <BackToTop />
+    <Footer locale={locale} />
+    <BackToTop locale={locale} />
   </body>
 </html>

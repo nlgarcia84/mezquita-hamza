@@ -1,39 +1,34 @@
 ---
-import { getCollection, render } from "astro:content";
-import type { CollectionEntry } from "astro:content";
-import BlogLayout from "@/layouts/BlogLayout.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+import BlogArticlePage from "@/components/pages/BlogArticlePage.astro";
+import {
+  getBlogLocalizedPaths,
+  getPublishedBlogPosts,
+  type BlogLocalizedPaths,
+} from "@/utils/blog";
+import { getBlogSlug, type BlogTranslationKey } from "@/i18n/routes";
 
 export async function getStaticPaths() {
-  // Obtenemos todos los artículos
   const posts = await getCollection("blog");
+  const publishedPosts = getPublishedBlogPosts(posts, "ca");
 
-  // Descartamos los no publicados
-  const publishedPosts = posts.filter((post) => post.data.published);
-
-  // Transforma cada artículo en un objeto que Astro necesita.
-  return publishedPosts.map((publishedPost) => {
-    return {
-      // ¿Qué URL creo?
-      params: {
-        slug: publishedPost.id,
-      },
-
-      // ¿Qué datos entrego a esa página?
-      props: {
-        post: publishedPost,
-      },
-    };
-  });
+  return publishedPosts.map((post) => ({
+    params: {
+      slug: getBlogSlug(post.data.translationKey as BlogTranslationKey, "ca"),
+    },
+    props: {
+      post,
+      localizedPaths: getBlogLocalizedPaths(posts, post.data.translationKey),
+    },
+  }));
 }
 
 interface Props {
   post: CollectionEntry<"blog">;
+  localizedPaths: BlogLocalizedPaths;
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
+const { post, localizedPaths } = Astro.props;
 ---
 
-<BlogLayout post={post}>
-  <Content />
-</BlogLayout>
+<BlogArticlePage locale="ca" post={post} localizedPaths={localizedPaths} />

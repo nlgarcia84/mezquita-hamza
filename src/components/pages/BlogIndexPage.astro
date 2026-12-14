@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BlogGrid from "@/components/blog/BlogGrid.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import { getDictionary } from "@/i18n/utils";
+import { getLocalizedPath } from "@/i18n/routes";
+import type { Locale } from "@/i18n/types";
+
+interface Props {
+  locale: Locale;
+  posts: CollectionEntry<"blog">[];
+}
+
+const { locale, posts } = Astro.props;
+const dictionary = getDictionary(locale);
+const localizedPaths = {
+  ca: getLocalizedPath("/blog", "ca"),
+  es: getLocalizedPath("/blog", "es"),
+  ar: getLocalizedPath("/blog", "ar"),
+};
+---
+
+<MainLayout
+  title={dictionary.blog.metaTitle}
+  description={dictionary.blog.metaDescription}
+  localizedPaths={localizedPaths}
+>
+  <PageHeader
+    eyebrow={dictionary.blog.eyebrow}
+    title={dictionary.blog.title}
+    description={dictionary.blog.description}
+  />
+  <BlogGrid posts={posts} locale={locale} />
+</MainLayout>

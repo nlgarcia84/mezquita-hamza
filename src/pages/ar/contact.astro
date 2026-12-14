@@ -1,0 +1,12 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import InstitutionalStatusPage from "@/components/pages/InstitutionalStatusPage.astro";
+import { getDictionary, getLocale } from "@/i18n/utils";
+
+const locale = getLocale(Astro.currentLocale);
+const dictionary = getDictionary(locale);
+---
+
+<MainLayout title={dictionary.contact.metaTitle} description={dictionary.contact.metaDescription}>
+  <InstitutionalStatusPage content={dictionary.contact} futureFormNote={dictionary.contact.futureFormNote} />
+</MainLayout>

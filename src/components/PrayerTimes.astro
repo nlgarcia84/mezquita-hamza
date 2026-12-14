@@ -1,0 +1,101 @@
+---
+import { getDictionary } from "@/i18n/utils";
+import type { Locale } from "@/i18n/types";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dictionary = getDictionary(locale);
+const horizontalUrl =
+  "https://mawaqit.net/en/w/mezquita-hamza-barcelona-08026-spain?showOnly5PrayerTimes=0";
+const verticalUrl =
+  "https://mawaqit.net/en/m/mezquita-hamza-barcelona-08026-spain?showNotification=0&showSearchButton=0&showFooter=0&showFlashMessage=0&view=mobile";
+const fallbackUrl = "https://mawaqit.net/en/w/mezquita-hamza-barcelona-08026-spain";
+const iframeTitle = `${dictionary.prayerTimes.title} · MAWAQIT`;
+---
+
+<section class="bg-surface-warm px-6 py-12 lg:px-8 lg:py-20" aria-labelledby="prayer-times-title">
+  <div class="mx-auto max-w-7xl">
+    <header class="mb-6 max-w-2xl">
+      <h2 id="prayer-times-title" class="font-display text-3xl font-medium leading-tight text-primary sm:text-4xl">
+        {dictionary.prayerTimes.title}
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-muted">
+        {dictionary.prayerTimes.description}
+      </p>
+    </header>
+
+    <div
+      data-mawaqit-widget
+      data-horizontal-url={horizontalUrl}
+      data-vertical-url={verticalUrl}
+      class="min-w-0 overflow-x-hidden rounded-xl border border-border bg-surface"
+    >
+      <div data-mawaqit-frame class="min-w-0 w-full" aria-live="off"></div>
+
+      <template data-mawaqit-desktop>
+        <iframe
+          src={horizontalUrl}
+          title={iframeTitle}
+          class="block h-[25rem] min-w-0 w-full max-w-full border-0"
+        ></iframe>
+      </template>
+
+      <template data-mawaqit-mobile>
+        <iframe
+          src={verticalUrl}
+          title={iframeTitle}
+          class="block h-[38rem] w-full max-w-full border-0"
+        ></iframe>
+      </template>
+    </div>
+
+    <p class="mt-4 text-sm text-muted">
+      <a
+        href={fallbackUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-primary underline decoration-accent underline-offset-4 transition-colors duration-200 hover:text-primary-light focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none"
+      >
+        {dictionary.prayerTimes.fallback}
+      </a>
+    </p>
+
+    <noscript>
+      <p class="mt-4 text-sm text-muted">
+        <a href={fallbackUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-primary underline">
+          {dictionary.prayerTimes.fallback}
+        </a>
+      </p>
+    </noscript>
+  </div>
+</section>
+
+<script>
+  const widgets = document.querySelectorAll<HTMLElement>("[data-mawaqit-widget]");
+
+  widgets.forEach((widget) => {
+    const frameHost = widget.querySelector<HTMLElement>("[data-mawaqit-frame]");
+    const desktopTemplate = widget.querySelector<HTMLTemplateElement>("[data-mawaqit-desktop]");
+    const mobileTemplate = widget.querySelector<HTMLTemplateElement>("[data-mawaqit-mobile]");
+
+    if (!frameHost || !desktopTemplate || !mobileTemplate) return;
+
+    const mediaQuery = window.matchMedia("(max-width: 1023px)");
+    let activeMode: "desktop" | "mobile" | undefined;
+
+    const renderWidget = () => {
+      const nextMode = mediaQuery.matches ? "mobile" : "desktop";
+      if (nextMode === activeMode) return;
+
+      const template = nextMode === "mobile" ? mobileTemplate : desktopTemplate;
+      frameHost.replaceChildren(template.content.cloneNode(true));
+      activeMode = nextMode;
+    };
+
+    renderWidget();
+    mediaQuery.addEventListener("change", renderWidget);
+  });
+</script>

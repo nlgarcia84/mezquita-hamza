@@ -2,24 +2,30 @@
 import type { CollectionEntry } from "astro:content";
 import GeometricPattern from "@/components/ui/GeometricPattern.astro";
 import { Image } from "astro:assets";
+import { getDictionary } from "@/i18n/utils";
+import { getBlogPath } from "@/utils/blog";
+import type { Locale } from "@/i18n/types";
 
 // Definición de la interfaz de props
 interface Props {
   post: CollectionEntry<"blog">;
+  locale: Locale;
 }
 
 // Desestructuración de Astro.props
-const { post } = Astro.props;
+const { post, locale } = Astro.props;
+const dictionary = getDictionary(locale);
 
 // Desestructuración de los metadatos
 const { title, description, date, author, category, image, imageAlt } =
   post.data;
 
 // Generación dinámica de URL
-const href = `/blog/${post.id}`;
+const href = getBlogPath(locale, post.data.translationKey);
 
 // Formateo de fecha
-const formattedDate = new Intl.DateTimeFormat("es-ES", {
+const formatterLocale = locale === "ca" ? "ca-ES" : locale === "ar" ? "ar" : "es-ES";
+const formattedDate = new Intl.DateTimeFormat(formatterLocale, {
   day: "2-digit",
   month: "long",
   year: "numeric",
@@ -41,7 +47,7 @@ const compactDate = `${formattedDate.day} ${formattedDate.month.slice(0, 3)}. ${
   <a
     href={href}
     class="flex h-full min-w-0 flex-col focus-visible:outline-2 focus-visible:outline-offset-4"
-    aria-label={`Leer: ${title}`}
+    aria-label={`${dictionary.blog.readArticleAria}: ${title}`}
   >
     {image ? (
       <div class="aspect-[16/9] overflow-hidden border-b border-border bg-background">
@@ -86,9 +92,9 @@ const compactDate = `${formattedDate.day} ${formattedDate.month.slice(0, 3)}. ${
       </p>
 
       <div class="mt-6 flex min-w-0 items-center justify-between gap-4 border-t border-border pt-4 text-sm">
-        <span class="min-w-0 break-words text-muted">Por {author}</span>
+        <span class="min-w-0 break-words text-muted">{dictionary.blog.by} {author}</span>
         <span class="shrink-0 font-semibold text-primary transition-colors duration-200 group-hover:text-primary-light motion-reduce:transition-none">
-          Leer artículo{" "}
+          {dictionary.blog.readArticle}{" "}
           <span
             class="ml-1 inline-block transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-reduce:transition-none"
             aria-hidden="true"

@@ -1,18 +1,15 @@
 interface FundraisingCampaign {
-  title: string;
-  description: string;
   goal: number;
   currency: "EUR";
   updatedAt: string;
   raised: number;
+  deadline: string;
 }
 
 export const fundraising: FundraisingCampaign = {
-  title: "Construyamos juntos nuestra nueva mezquita.",
-  description:
-    "Ayúdanos a garantizar el futuro de nuestra comunidad y de las próximas generaciones.",
   goal: 350000,
   currency: "EUR",
-  updatedAt: "2026-12-08",
-  raised: 110000,
+  updatedAt: "2026-12-15",
+  raised: 117000,
+  deadline: "2027-05-01T00:00:00+02:00",
 };

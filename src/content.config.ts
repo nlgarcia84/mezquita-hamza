@@ -7,6 +7,8 @@ import { defineCollection, type SchemaContext } from "astro:content";
 // Valida los metadatos con Zod
 const blogSchema = ({ image }: SchemaContext) =>
   z.object({
+    locale: z.enum(["ca", "es", "ar"]),
+    translationKey: z.string().min(1),
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),

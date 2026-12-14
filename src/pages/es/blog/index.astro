@@ -1,0 +1,9 @@
+---
+import { getCollection } from "astro:content";
+import BlogIndexPage from "@/components/pages/BlogIndexPage.astro";
+import { getPublishedBlogPosts } from "@/utils/blog";
+
+const posts = getPublishedBlogPosts(await getCollection("blog"), "es");
+---
+
+<BlogIndexPage locale="es" posts={posts} />
