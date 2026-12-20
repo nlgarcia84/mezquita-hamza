@@ -253,60 +253,70 @@ export const ca: Dictionary = {
       "Informació sobre el tractament de dades personals del lloc web de Masjid Hamza.",
     headerTitle: "Política de privacitat",
     introduction:
-      "Aquesta política explica com es tracten les dades personals en aquest lloc web i quins aspectes resten pendents de confirmació per part de l'entitat.",
+      "Aquesta política explica com es tracten les dades personals quan contactes amb MEZQUITA HAMZA a través d'aquest lloc web. La proposta resta subjecta a l'aprovació final de l'entitat i a la revisió jurídica que correspongui.",
     sections: [
       {
         title: "Responsable del tractament",
         paragraphs: [
-          "El responsable és MEZQUITA HAMZA, amb NIF G64196280 i domicili social i fiscal al carrer d'Almenara Alta, 12, 08026 Barcelona, Espanya. Per a qüestions relacionades amb dades personals: mezquitahamzabcn@gmail.com.",
+          "El responsable del tractament és MEZQUITA HAMZA, amb NIF G64196280 i domicili social i fiscal al carrer d'Almenara Alta, 12, 08026 Barcelona, Espanya. Per a qüestions relacionades amb les dades personals o per exercir els drets: mezquitahamzabcn@gmail.com.",
         ],
       },
       {
-        title: "Dades i finalitats",
+        title: "Dades tractades i finalitat",
         paragraphs: [
-          "El formulari de contacte pot tractar el nom, l'adreça de correu electrònic, l'assumpte, el contingut del missatge, l'idioma seleccionat i la constància de l'acceptació de la política. La finalitat és gestionar i respondre les consultes rebudes, així com protegir el servei davant d'enviaments automatitzats o abusius.",
+          "El formulari pot tractar el nom, l'adreça de correu electrònic, l'assumpte, el contingut del missatge, l'idioma seleccionat i la constància de l'acceptació de la política. Les dades s'utilitzaran exclusivament per rebre, gestionar i respondre la consulta. No s'utilitzaran per enviar comunicacions publicitàries ni butlletins.",
+          "Per minimitzar riscos, no introdueixis dades personals sensibles o informació sobre salut, menors, creences religioses o altres circumstàncies personals si no són estrictament necessàries per a la consulta.",
         ],
       },
       {
         title: "Base jurídica",
         paragraphs: [
-          "La base jurídica prevista per a la resposta a les consultes és el consentiment de la persona interessada, expressat mitjançant el formulari. La prevenció de l'abús i la seguretat tècnica poden basar-se en l'interès legítim. Aquestes bases i la seva aplicació concreta han de ser confirmades per l'entitat i revisades jurídicament.",
+          "La base jurídica proposada per atendre la consulta és el consentiment de la persona interessada, que s'expressa mitjançant l'acceptació de la política en el formulari. La prevenció de l'abús, el rate limiting i la seguretat tècnica poden requerir una base d'interès legítim, que s'ha de documentar i aprovar específicament.",
+          "La base jurídica definitiva i el text de la informació que es mostra en el moment de la recollida han de ser confirmats per MEZQUITA HAMZA abans de la publicació definitiva.",
         ],
       },
       {
         title: "Dades que poden revelar creences religioses",
         paragraphs: [
-          "El contingut d'una consulta podria revelar, voluntàriament, informació sobre les creences religioses de la persona. Es recomana no incloure dades sensibles que no siguin necessàries. La base habilitant específica de l'article 9 del RGPD i les mesures aplicables requereixen confirmació jurídica abans de la posada en producció.",
+          "Una consulta podria revelar voluntàriament dades relatives a les creences religioses, que són una categoria especial de dades en el sentit de l'article 9 del RGPD. No les sol·licitarem i et demanem que no les incloguis si no són imprescindibles.",
+          "Si una consulta arribés a contenir aquestes dades, la condició específica de l'article 9 que permetria tractar-les, les mesures reforçades i la seva necessitat han de ser confirmades per l'entitat i per assessorament jurídic. Aquesta política no constitueix per si sola una autorització per al tractament d'aquestes dades.",
         ],
       },
       {
-        title: "Proveïdors i destinataris",
+        title: "Conservació",
         paragraphs: [
-          "Resend presta el servei tècnic d'enviament del correu. Vercel allotja i executa la infraestructura de l'aplicació, incloses les peticions de les Actions. El missatge es lliura a la bústia mezquitahamzabcn@gmail.com, gestionada amb Gmail. Els rols contractuals, els subencarregats i les condicions aplicables han de ser verificats amb cada proveïdor.",
+          "La proposta és conservar les dades com a màxim durant 12 mesos després d'haver resolt la consulta. Es podran conservar durant més temps únicament si existeix una obligació legal o una necessitat justificada i documentada. La data que inicia el còmput i el procediment d'eliminació han de ser aprovats per l'entitat.",
         ],
       },
       {
-        title: "Conservació i transferències internacionals",
+        title: "Proveïdors, destinataris i transferències",
         paragraphs: [
-          "Les dades es conservaran durant el temps necessari per respondre i gestionar la consulta i, si escau, durant els terminis legals aplicables. No es publica un termini concret fins que l'entitat el validi. Resend, Vercel i Google poden implicar tractaments o transferències internacionals; les regions, garanties, clàusules contractuals i subencarregats s'han de confirmar abans del llançament.",
+          "Resend presta el servei tècnic d'enviament del correu; Vercel allotja i executa la infraestructura de l'aplicació, incloses les Actions i les mesures de protecció del trànsit; i el missatge es lliura a la bústia mezquitahamzabcn@gmail.com, gestionada amb Gmail. Aquests proveïdors poden actuar com a encarregats o tenir altres rols segons el servei i el compte contractats. Els rols, contractes, subencarregats, regions i terminis efectius s'han de verificar documentalment amb cada proveïdor.",
+          "La documentació oficial dels proveïdors preveu instruments de protecció de dades i mecanismes per a transferències internacionals en determinats serveis i plans, però no s'afirma aquí que siguin aplicables al compte concret de MEZQUITA HAMZA. Cal confirmar el pla, els termes acceptats, les regions de tractament i les garanties aplicables abans de l'aprovació final.",
+        ],
+      },
+      {
+        title: "Seguretat i absència de decisions automatitzades",
+        paragraphs: [
+          "S'apliquen mesures tècniques i organitzatives proporcionades al risc, incloent-hi la validació del formulari, un camp honeypot i limitació de peticions. Aquestes mesures no garanteixen que no es pugui produir cap incident. No es prenen decisions automatitzades ni s'elaboren perfils amb les dades del formulari.",
         ],
       },
       {
         title: "Drets",
         paragraphs: [
-          "La persona interessada pot sol·licitar l'accés, la rectificació, la supressió, la limitació, l'oposició i, quan correspongui, la portabilitat de les seves dades, així com retirar el consentiment. Pot exercir-los escrivint a mezquitahamzabcn@gmail.com i té dret a presentar una reclamació davant l'autoritat de control competent.",
+          "Pots sol·licitar l'accés, la rectificació, la supressió, la limitació del tractament, l'oposició i, quan correspongui, la portabilitat de les dades, així com retirar el consentiment sense que això afecti els tractaments anteriors. Per exercir els drets, escriu a mezquitahamzabcn@gmail.com. També pots presentar una reclamació davant l'autoritat de control competent, inclosa l'AEPD quan correspongui.",
         ],
       },
       {
         title: "Cookies i tecnologies de tercers",
         paragraphs: [
-          "No s'han identificat cookies pròpies d'analítica, publicitat ni píxels de seguiment en el codi actual. La pàgina d'horaris incorpora un iframe de MAWAQIT, que pot generar peticions o cookies de tercers segons la seva configuració. Google Maps, IslamicFundraising, Resend, Gmail i Vercel també poden aplicar les seves pròpies polítiques quan s'utilitzen els seus serveis. Cal confirmar-ne el comportament i determinar si cal un mecanisme de consentiment abans de publicar.",
+          "No s'han identificat cookies pròpies d'analítica, publicitat ni píxels de seguiment en el codi actual. La pàgina d'horaris incorpora un iframe de MAWAQIT, que pot generar peticions o cookies de tercers segons la seva configuració. Google Maps i IslamicFundraising també són serveis de tercers quan s'utilitzen els seus enllaços. El comportament efectiu, la necessitat d'un mecanisme de consentiment i la informació que s'hi ha d'oferir han de ser confirmats abans de publicar.",
         ],
       },
       {
-        title: "Revisió pendent",
+        title: "Informació pendent d'aprovació",
         paragraphs: [
-          "Aquesta informació és una base de treball i requereix validació per part de MEZQUITA HAMZA i assessorament jurídic abans del llançament públic, especialment pel que fa a terminis de conservació, contractes amb proveïdors, transferències internacionals, dades de categoria especial i cookies de tercers.",
+          "Aquesta és una proposta basada en la informació oficial disponible sobre el RGPD, l'AEPD i els proveïdors identificats. MEZQUITA HAMZA ha d'aprovar la base jurídica definitiva, el tractament de dades de categoria especial, el termini de 12 mesos, els rols i contractes amb els proveïdors, les transferències internacionals, el canal de drets i el règim de cookies o tecnologies de tercers. Fins a aquesta aprovació, el text s'ha de considerar provisional.",
         ],
       },
     ],

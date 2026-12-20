@@ -4,7 +4,7 @@ Sitio web estático de Mezquita Hamza, Barcelona. La Home presenta la identidad 
 
 ## Estado actual
 
-La rama actual contiene la Home, el refinamiento F04 del Design System, UX/UI y fundraising, y las páginas institucionales iniciales de F05.
+La rama actual contiene la Home, el refinamiento F04 del Design System, UX/UI y fundraising, las páginas institucionales de F05, el blog y la implementación técnica de F08.
 
 Incluye:
 
@@ -17,7 +17,7 @@ Incluye:
 - Navegación móvil accesible con `aria-expanded`, `aria-hidden`, `inert`, cierre con Escape y restauración del foco.
 - Tests unitarios para el cálculo actual de fundraising.
 
-El blog, los pagos, SEO avanzado y privacidad pertenecen a fases posteriores. Las páginas de horarios, actividades, contacto y donaciones están creadas como páginas informativas estáticas, sin servicios externos ni datos todavía no validados.
+F08 — formulario de contacto — está técnicamente completada: incluye Astro Actions, validación Zod, honeypot, rate limiting mediante Vercel Firewall, envío mediante Resend y páginas legales en tres idiomas. F09 — privacidad y cumplimiento legal — queda pendiente de la aprobación formal de MEZQUITA HAMZA y de la revisión jurídica correspondiente.
 
 ## Requisitos
 
@@ -113,6 +113,8 @@ No se deben modificar los datos de fundraising ni su función de cálculo sin ac
 
 ## Alcance futuro
 
-Quedan fuera del estado actual el blog con Content Collections, Stripe, Santander, MAWAQIT, el formulario de contacto funcional, SEO avanzado, privacidad y lanzamiento.
+Quedan fuera del estado actual Stripe, Santander, SEO avanzado, la aprobación legal de F09 y el lanzamiento público definitivo.
 
-Estas funcionalidades deben implementarse en fases independientes, manteniendo el Design System y los contratos de accesibilidad existentes.
+### Decisiones pendientes de la entidad
+
+La entidad debe aprobar la base jurídica definitiva del formulario y de las medidas antiabuso, el tratamiento excepcional de datos que puedan revelar creencias religiosas, el plazo máximo de conservación de 12 meses, los roles y contratos aplicables con Resend, Vercel y Google/Gmail, las regiones y garantías de las transferencias internacionales, el procedimiento para ejercer derechos, el tratamiento de cookies o tecnologías de terceros y las traducciones legales. Hasta esa aprobación, la política de privacidad es provisional.

@@ -253,17 +253,72 @@ export const es: Dictionary = {
       "Información sobre el tratamiento de datos personales en el sitio web de Masjid Hamza.",
     headerTitle: "Política de privacidad",
     introduction:
-      "Esta política explica cómo se tratan los datos personales en este sitio web y qué aspectos deben ser confirmados por la entidad.",
+      "Esta política explica cómo se tratan los datos personales cuando contactas con MEZQUITA HAMZA a través de este sitio web. La propuesta queda sujeta a la aprobación final de la entidad y a la revisión jurídica que corresponda.",
     sections: [
-      { title: "Responsable del tratamiento", paragraphs: ["El responsable es MEZQUITA HAMZA, con NIF G64196280 y domicilio social y fiscal en Calle Almenara Alta, 12, 08026 Barcelona, España. Para cuestiones relacionadas con datos personales: mezquitahamzabcn@gmail.com."] },
-      { title: "Datos y finalidades", paragraphs: ["El formulario de contacto puede tratar el nombre, el correo electrónico, el asunto, el contenido del mensaje, el idioma seleccionado y la constancia de aceptación de la política. La finalidad es gestionar y responder las consultas recibidas y proteger el servicio frente a envíos automatizados o abusivos."] },
-      { title: "Base jurídica", paragraphs: ["La base jurídica prevista para responder a las consultas es el consentimiento de la persona interesada, expresado mediante el formulario. La prevención del abuso y la seguridad técnica pueden basarse en el interés legítimo. Estas bases y su aplicación concreta deben ser confirmadas por la entidad y revisadas jurídicamente."] },
-      { title: "Datos que pueden revelar creencias religiosas", paragraphs: ["El contenido de una consulta podría revelar voluntariamente información sobre las creencias religiosas de la persona. Se recomienda no incluir datos sensibles que no sean necesarios. La base habilitante específica del artículo 9 del RGPD y las medidas aplicables requieren confirmación jurídica antes de la puesta en producción."] },
-      { title: "Proveedores y destinatarios", paragraphs: ["Resend presta el servicio técnico de envío del correo. Vercel aloja y ejecuta la infraestructura de la aplicación, incluidas las peticiones de las Actions. El mensaje se entrega al buzón mezquitahamzabcn@gmail.com, gestionado con Gmail. Los roles contractuales, subencargados y condiciones aplicables deben verificarse con cada proveedor."] },
-      { title: "Conservación y transferencias internacionales", paragraphs: ["Los datos se conservarán durante el tiempo necesario para responder y gestionar la consulta y, cuando proceda, durante los plazos legales aplicables. No se publica un plazo concreto hasta que la entidad lo valide. Resend, Vercel y Google pueden implicar tratamientos o transferencias internacionales; sus regiones, garantías, cláusulas contractuales y subencargados deben confirmarse antes del lanzamiento."] },
-      { title: "Derechos", paragraphs: ["La persona interesada puede solicitar el acceso, la rectificación, la supresión, la limitación, la oposición y, cuando corresponda, la portabilidad de sus datos, así como retirar el consentimiento. Puede ejercerlos escribiendo a mezquitahamzabcn@gmail.com y tiene derecho a presentar una reclamación ante la autoridad de control competente."] },
-      { title: "Cookies y tecnologías de terceros", paragraphs: ["No se han identificado cookies propias de analítica, publicidad ni píxeles de seguimiento en el código actual. La página de horarios incorpora un iframe de MAWAQIT, que puede generar peticiones o cookies de terceros según su configuración. Google Maps, IslamicFundraising, Resend, Gmail y Vercel también pueden aplicar sus propias políticas al utilizar sus servicios. Debe confirmarse su comportamiento y si es necesario un mecanismo de consentimiento antes de publicar."] },
-      { title: "Revisión pendiente", paragraphs: ["Esta información es una base de trabajo y requiere validación por parte de MEZQUITA HAMZA y asesoramiento jurídico antes del lanzamiento público, especialmente sobre conservación, contratos con proveedores, transferencias internacionales, categorías especiales de datos y cookies de terceros."] },
+      {
+        title: "Responsable del tratamiento",
+        paragraphs: [
+          "El responsable del tratamiento es MEZQUITA HAMZA, con NIF G64196280 y domicilio social y fiscal en Calle Almenara Alta, 12, 08026 Barcelona, España. Para cuestiones relacionadas con los datos personales o para ejercer los derechos: mezquitahamzabcn@gmail.com.",
+        ],
+      },
+      {
+        title: "Datos tratados y finalidad",
+        paragraphs: [
+          "El formulario puede tratar el nombre, el correo electrónico, el asunto, el contenido del mensaje, el idioma seleccionado y la constancia de la aceptación de la política. Los datos se utilizarán exclusivamente para recibir, gestionar y responder a la consulta. No se utilizarán para enviar comunicaciones publicitarias ni boletines.",
+          "Para minimizar riesgos, no introduzcas datos personales sensibles o información sobre salud, menores, creencias religiosas u otras circunstancias personales si no son estrictamente necesarios para la consulta.",
+        ],
+      },
+      {
+        title: "Base jurídica",
+        paragraphs: [
+          "La base jurídica propuesta para atender la consulta es el consentimiento de la persona interesada, expresado mediante la aceptación de la política en el formulario. La prevención del abuso, el rate limiting y la seguridad técnica pueden requerir una base de interés legítimo, que deberá documentarse y aprobarse específicamente.",
+          "La base jurídica definitiva y el texto de la información facilitada en el momento de la recogida deben ser confirmados por MEZQUITA HAMZA antes de la publicación definitiva.",
+        ],
+      },
+      {
+        title: "Datos que pueden revelar creencias religiosas",
+        paragraphs: [
+          "Una consulta podría revelar voluntariamente datos relativos a las creencias religiosas, que son una categoría especial de datos en el sentido del artículo 9 del RGPD. No los solicitaremos y te pedimos que no los incluyas si no son imprescindibles.",
+          "Si una consulta llegara a contener estos datos, la condición específica del artículo 9 que permitiría tratarlos, las medidas reforzadas y su necesidad deben ser confirmadas por la entidad y mediante asesoramiento jurídico. Esta política no constituye por sí sola una autorización para tratar esos datos.",
+        ],
+      },
+      {
+        title: "Conservación",
+        paragraphs: [
+          "La propuesta es conservar los datos como máximo durante 12 meses después de haber resuelto la consulta. Solo podrán conservarse durante más tiempo si existe una obligación legal o una necesidad justificada y documentada. La fecha que inicia el cómputo y el procedimiento de eliminación deben ser aprobados por la entidad.",
+        ],
+      },
+      {
+        title: "Proveedores, destinatarios y transferencias",
+        paragraphs: [
+          "Resend presta el servicio técnico de envío del correo; Vercel aloja y ejecuta la infraestructura de la aplicación, incluidas las Actions y las medidas de protección del tráfico; y el mensaje se entrega al buzón mezquitahamzabcn@gmail.com, gestionado con Gmail. Estos proveedores pueden actuar como encargados o tener otros roles según el servicio y la cuenta contratados. Los roles, contratos, subencargados, regiones y plazos efectivos deben verificarse documentalmente con cada proveedor.",
+          "La documentación oficial de los proveedores contempla instrumentos de protección de datos y mecanismos para transferencias internacionales en determinados servicios y planes, pero no se afirma aquí que sean aplicables a la cuenta concreta de MEZQUITA HAMZA. Deben confirmarse el plan, los términos aceptados, las regiones de tratamiento y las garantías aplicables antes de la aprobación final.",
+        ],
+      },
+      {
+        title: "Seguridad y ausencia de decisiones automatizadas",
+        paragraphs: [
+          "Se aplican medidas técnicas y organizativas proporcionadas al riesgo, incluida la validación del formulario, un campo honeypot y la limitación de peticiones. Estas medidas no garantizan que no pueda producirse ningún incidente. No se toman decisiones automatizadas ni se elaboran perfiles con los datos del formulario.",
+        ],
+      },
+      {
+        title: "Derechos",
+        paragraphs: [
+          "Puedes solicitar el acceso, la rectificación, la supresión, la limitación del tratamiento, la oposición y, cuando corresponda, la portabilidad de los datos, así como retirar el consentimiento sin que ello afecte a los tratamientos anteriores. Para ejercer tus derechos, escribe a mezquitahamzabcn@gmail.com. También puedes presentar una reclamación ante la autoridad de control competente, incluida la AEPD cuando corresponda.",
+        ],
+      },
+      {
+        title: "Cookies y tecnologías de terceros",
+        paragraphs: [
+          "No se han identificado cookies propias de analítica, publicidad ni píxeles de seguimiento en el código actual. La página de horarios incorpora un iframe de MAWAQIT, que puede generar peticiones o cookies de terceros según su configuración. Google Maps e IslamicFundraising también son servicios de terceros cuando se utilizan sus enlaces. Su comportamiento efectivo, la necesidad de un mecanismo de consentimiento y la información que deba ofrecerse deben confirmarse antes de publicar.",
+        ],
+      },
+      {
+        title: "Información pendiente de aprobación",
+        paragraphs: [
+          "Esta es una propuesta basada en la información oficial disponible sobre el RGPD, la AEPD y los proveedores identificados. MEZQUITA HAMZA debe aprobar la base jurídica definitiva, el tratamiento de datos de categoría especial, el plazo de 12 meses, los roles y contratos con los proveedores, las transferencias internacionales, el canal de derechos y el régimen de cookies o tecnologías de terceros. Hasta esa aprobación, el texto debe considerarse provisional.",
+        ],
+      },
     ],
   },
 };
