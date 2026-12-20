@@ -1,0 +1,12 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import PrivacyPolicyPage from "@/components/pages/PrivacyPolicyPage.astro";
+import { getDictionary, getLocale } from "@/i18n/utils";
+
+const locale = getLocale(Astro.currentLocale);
+const dictionary = getDictionary(locale);
+---
+
+<MainLayout title={dictionary.privacyPolicy.metaTitle} description={dictionary.privacyPolicy.metaDescription}>
+  <PrivacyPolicyPage content={dictionary.privacyPolicy} />
+</MainLayout>

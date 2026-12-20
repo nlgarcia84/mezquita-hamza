@@ -34,6 +34,8 @@ export const es: Dictionary = {
     brandDescription:
       "Un espacio de fe, conocimiento y comunidad en Barcelona desde 1999.",
     legalComingSoon: "Enlaces legales próximamente",
+    legalNotice: "Aviso legal",
+    privacyPolicy: "Política de privacidad",
     rightsReserved: "Todos los derechos reservados",
     developerCredit: "Sitio web desarrollado por normanleyva.dev",
   },
@@ -152,17 +154,48 @@ export const es: Dictionary = {
   contact: {
     metaTitle: "Contacto | Masjid Hamza",
     metaDescription:
-      "Encuentra próximamente la información oficial para contactar con Masjid Hamza en El Clot, Barcelona.",
+      "Ponte en contacto con Masjid Hamza en El Clot, Barcelona, a través de nuestro formulario.",
     headerTitle: "Estamos aquí para escucharte",
     headerDescription:
-      "Encuentra próximamente la información oficial para contactar con Masjid Hamza en El Clot, Barcelona.",
+      "Ponte en contacto con Masjid Hamza en El Clot, Barcelona. Cuéntanos cómo podemos ayudarte.",
     statusLabel: "El Clot · Barcelona",
     statusTitle: "Los canales de contacto se publicarán próximamente.",
     statusDescription:
       "Estamos preparando una página de contacto clara y accesible. Hasta entonces, no mostramos datos que todavía no hayan sido confirmados por la comunidad.",
     locationEyebrow: "El Clot · Barcelona",
     futureFormNote:
-      "Esta página está preparada para incorporar un formulario de contacto en una fase posterior.",
+      "Completa el formulario con tu consulta. La funcionalidad de envío se activará en una fase posterior.",
+    form: {
+      formLabel: "Formulario de contacto",
+      nameLabel: "Nombre",
+      namePlaceholder: "Tu nombre",
+      emailLabel: "Correo electrónico",
+      emailPlaceholder: "tu@ejemplo.es",
+      subjectLabel: "Asunto",
+      subjectPlaceholder: "Selecciona un asunto",
+      subjects: {
+        general: "Información general",
+        donations: "Donaciones",
+        education: "Formación y actividades",
+        islam: "Consultas sobre el islam",
+        community: "Visitas y colaboración",
+        other: "Otros",
+      },
+      messageLabel: "Mensaje",
+      messagePlaceholder: "Escribe tu mensaje",
+      privacyLabel: "He leído y acepto la",
+      privacyLinkLabel: "política de privacidad",
+      submitLabel: "Enviar mensaje",
+      noScriptMessage:
+        "Para enviar este formulario debes activar JavaScript. No se enviará ningún dato mientras JavaScript esté desactivado.",
+      emailHeading: "Nuevo mensaje desde el formulario de contacto",
+      submittingLabel: "Enviando mensaje...",
+      successMessage: "Mensaje enviado correctamente.",
+      errorMessage: "No se ha podido enviar el mensaje.",
+      validationErrorMessage: "Revisa los campos del formulario.",
+      rateLimitMessage:
+        "Has realizado demasiados intentos. Vuelve a probar en un minuto.",
+    },
   },
   donations: {
     metaTitle: "Donaciones | Masjid Hamza",
@@ -188,5 +221,49 @@ export const es: Dictionary = {
     copyError: "No se pudo copiar",
     copyManual:
       "No se pudo copiar el IBAN. Puedes seleccionarlo y copiarlo manualmente.",
+  },
+  legalNotice: {
+    metaTitle: "Aviso legal | Masjid Hamza",
+    metaDescription:
+      "Información legal y registral de MEZQUITA HAMZA, entidad religiosa con domicilio en Barcelona.",
+    headerTitle: "Aviso legal",
+    introduction:
+      "Este sitio web es titularidad de la entidad religiosa MEZQUITA HAMZA.",
+    entitySectionTitle: "Identificación de la titular",
+    entityNameLabel: "Razón social",
+    nifLabel: "NIF",
+    addressLabel: "Domicilio social y fiscal",
+    emailLabel: "Correo electrónico",
+    websiteLabel: "Sitio web",
+    registrationSectionTitle: "Información registral",
+    registrationNumberLabel: "Número de inscripción",
+    previousRegistrationNumberLabel: "Número de inscripción antiguo",
+    registrationDateLabel: "Fecha de inscripción",
+    registrationDate: "6 de marzo de 2001",
+    registryLabel: "Registro",
+    registryName:
+      "Registro de Entidades Religiosas del Ministerio de la Presidencia, Justicia y Relaciones con las Cortes.",
+    registrySourceLabel: "Consultar la ficha oficial del registro",
+    representativesNote:
+      "No se publican datos de los representantes legales en este sitio web sin autorización expresa.",
+  },
+  privacyPolicy: {
+    metaTitle: "Política de privacidad | Masjid Hamza",
+    metaDescription:
+      "Información sobre el tratamiento de datos personales en el sitio web de Masjid Hamza.",
+    headerTitle: "Política de privacidad",
+    introduction:
+      "Esta política explica cómo se tratan los datos personales en este sitio web y qué aspectos deben ser confirmados por la entidad.",
+    sections: [
+      { title: "Responsable del tratamiento", paragraphs: ["El responsable es MEZQUITA HAMZA, con NIF G64196280 y domicilio social y fiscal en Calle Almenara Alta, 12, 08026 Barcelona, España. Para cuestiones relacionadas con datos personales: mezquitahamzabcn@gmail.com."] },
+      { title: "Datos y finalidades", paragraphs: ["El formulario de contacto puede tratar el nombre, el correo electrónico, el asunto, el contenido del mensaje, el idioma seleccionado y la constancia de aceptación de la política. La finalidad es gestionar y responder las consultas recibidas y proteger el servicio frente a envíos automatizados o abusivos."] },
+      { title: "Base jurídica", paragraphs: ["La base jurídica prevista para responder a las consultas es el consentimiento de la persona interesada, expresado mediante el formulario. La prevención del abuso y la seguridad técnica pueden basarse en el interés legítimo. Estas bases y su aplicación concreta deben ser confirmadas por la entidad y revisadas jurídicamente."] },
+      { title: "Datos que pueden revelar creencias religiosas", paragraphs: ["El contenido de una consulta podría revelar voluntariamente información sobre las creencias religiosas de la persona. Se recomienda no incluir datos sensibles que no sean necesarios. La base habilitante específica del artículo 9 del RGPD y las medidas aplicables requieren confirmación jurídica antes de la puesta en producción."] },
+      { title: "Proveedores y destinatarios", paragraphs: ["Resend presta el servicio técnico de envío del correo. Vercel aloja y ejecuta la infraestructura de la aplicación, incluidas las peticiones de las Actions. El mensaje se entrega al buzón mezquitahamzabcn@gmail.com, gestionado con Gmail. Los roles contractuales, subencargados y condiciones aplicables deben verificarse con cada proveedor."] },
+      { title: "Conservación y transferencias internacionales", paragraphs: ["Los datos se conservarán durante el tiempo necesario para responder y gestionar la consulta y, cuando proceda, durante los plazos legales aplicables. No se publica un plazo concreto hasta que la entidad lo valide. Resend, Vercel y Google pueden implicar tratamientos o transferencias internacionales; sus regiones, garantías, cláusulas contractuales y subencargados deben confirmarse antes del lanzamiento."] },
+      { title: "Derechos", paragraphs: ["La persona interesada puede solicitar el acceso, la rectificación, la supresión, la limitación, la oposición y, cuando corresponda, la portabilidad de sus datos, así como retirar el consentimiento. Puede ejercerlos escribiendo a mezquitahamzabcn@gmail.com y tiene derecho a presentar una reclamación ante la autoridad de control competente."] },
+      { title: "Cookies y tecnologías de terceros", paragraphs: ["No se han identificado cookies propias de analítica, publicidad ni píxeles de seguimiento en el código actual. La página de horarios incorpora un iframe de MAWAQIT, que puede generar peticiones o cookies de terceros según su configuración. Google Maps, IslamicFundraising, Resend, Gmail y Vercel también pueden aplicar sus propias políticas al utilizar sus servicios. Debe confirmarse su comportamiento y si es necesario un mecanismo de consentimiento antes de publicar."] },
+      { title: "Revisión pendiente", paragraphs: ["Esta información es una base de trabajo y requiere validación por parte de MEZQUITA HAMZA y asesoramiento jurídico antes del lanzamiento público, especialmente sobre conservación, contratos con proveedores, transferencias internacionales, categorías especiales de datos y cookies de terceros."] },
+    ],
   },
 };

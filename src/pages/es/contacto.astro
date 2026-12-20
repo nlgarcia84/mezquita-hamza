@@ -6,5 +6,9 @@ const locale = getLocale(Astro.currentLocale);
 const dictionary = getDictionary(locale);
 ---
 <MainLayout title={dictionary.contact.metaTitle} description={dictionary.contact.metaDescription}>
-  <InstitutionalStatusPage content={dictionary.contact} futureFormNote={dictionary.contact.futureFormNote} />
+  <InstitutionalStatusPage
+    content={dictionary.contact}
+    futureFormNote={dictionary.contact.futureFormNote}
+    contactForm={dictionary.contact.form}
+  />
 </MainLayout>

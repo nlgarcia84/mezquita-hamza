@@ -8,6 +8,8 @@ export type SiteRouteKey =
   | "/actividades"
   | "/contacto"
   | "/donaciones"
+  | "/aviso-legal"
+  | "/privacidad"
   | "/blog";
 
 export type BlogTranslationKey = "halal-guide" | "prayer-five-times";
@@ -25,6 +27,8 @@ export const localizedSlugs: Record<SiteRouteKey, Record<Locale, string>> = {
   "/actividades": { ca: "activitats", es: "actividades", ar: "activities" },
   "/contacto": { ca: "contacte", es: "contacto", ar: "contact" },
   "/donaciones": { ca: "donacions", es: "donaciones", ar: "donations" },
+  "/aviso-legal": { ca: "avis-legal", es: "aviso-legal", ar: "legal-notice" },
+  "/privacidad": { ca: "privacitat", es: "privacidad", ar: "privacy" },
   "/blog": { ca: "blog", es: "blog", ar: "blog" },
 };
 
@@ -52,6 +56,12 @@ const legacyRouteSlugs: Record<string, SiteRouteKey> = {
   "/contacte": "/contacto",
   "/donaciones": "/donaciones",
   "/donacions": "/donaciones",
+  "/aviso-legal": "/aviso-legal",
+  "/avis-legal": "/aviso-legal",
+  "/legal-notice": "/aviso-legal",
+  "/privacidad": "/privacidad",
+  "/privacitat": "/privacidad",
+  "/privacy": "/privacidad",
   "/blog": "/blog",
 };
 

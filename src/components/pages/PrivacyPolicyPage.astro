@@ -1,0 +1,31 @@
+---
+import PageHeader from "@/components/ui/PageHeader.astro";
+import type { PrivacyPolicyDictionary } from "@/i18n/types";
+
+interface Props {
+  content: PrivacyPolicyDictionary;
+}
+
+const { content } = Astro.props;
+---
+
+<PageHeader title={content.headerTitle} description={content.introduction} />
+
+<section class="bg-surface-warm">
+  <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 lg:py-24">
+    <article class="rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:p-10">
+      <div class="grid gap-9">
+        {content.sections.map((section) => (
+          <section aria-labelledby={`privacy-${section.title}`}>
+            <h2 id={`privacy-${section.title}`} class="font-display text-2xl text-primary sm:text-3xl">
+              {section.title}
+            </h2>
+            <div class="mt-4 grid gap-3 text-sm leading-7 text-muted">
+              {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+        ))}
+      </div>
+    </article>
+  </div>
+</section>

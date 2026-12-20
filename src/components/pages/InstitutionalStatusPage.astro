@@ -1,22 +1,45 @@
 ---
 import PageHeader from "@/components/ui/PageHeader.astro";
 import PrayerTimes from "@/components/PrayerTimes.astro";
-import type { InstitutionalPageDictionary, Locale } from "@/i18n/types";
+import ContactForm from "@/components/ContactForm.astro";
+import type {
+  ContactFormDictionary,
+  InstitutionalPageDictionary,
+  Locale,
+} from "@/i18n/types";
 
 interface Props {
   content: InstitutionalPageDictionary;
   futureFormNote?: string;
   locale?: Locale;
   showPrayerTimes?: boolean;
+  contactForm?: ContactFormDictionary;
 }
 
-const { content, futureFormNote, locale, showPrayerTimes = false } = Astro.props;
+const {
+  content,
+  futureFormNote,
+  locale,
+  showPrayerTimes = false,
+  contactForm,
+} = Astro.props;
 ---
 
-<PageHeader title={content.headerTitle} description={content.headerDescription} />
+<PageHeader
+  title={content.headerTitle}
+  description={content.headerDescription}
+/>
 
 {showPrayerTimes && locale ? (
   <PrayerTimes locale={locale} />
+) : contactForm ? (
+  <section class="bg-surface-warm">
+    <div class="mx-auto max-w-3xl px-5 py-16 lg:px-8 lg:py-24">
+      <div class="rounded-2xl border border-border bg-surface p-5 sm:p-8">
+        <ContactForm content={contactForm} />
+      </div>
+    </div>
+  </section>
 ) : (
   <section class="bg-surface-warm">
     <div class="mx-auto max-w-3xl px-6 py-16 text-center lg:px-8 lg:py-24">

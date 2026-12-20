@@ -1,0 +1,286 @@
+---
+import type { ContactFormDictionary } from "@/i18n/types";
+import { ChevronDown } from "@lucide/astro";
+import { getLocalizedPath } from "@/i18n/routes";
+import { getLocale } from "@/i18n/utils";
+
+interface Props {
+  content: ContactFormDictionary;
+}
+
+const { content } = Astro.props;
+
+const locale = Astro.currentLocale ?? "ca";
+const privacyPath = getLocalizedPath("/privacidad", getLocale(locale));
+---
+
+<form
+  id="contact-form"
+  method="post"
+  action={Astro.url.pathname}
+  class="grid gap-5 lg:gap-6"
+  aria-label={content.formLabel}
+>
+  <input type="hidden" name="locale" value={locale} />
+  <div aria-hidden="true" class="absolute -left-[9999px] h-px w-px overflow-hidden">
+    <label for="website">Website</label>
+    <input
+      id="website"
+      name="website"
+      type="text"
+      tabindex="-1"
+      autocomplete="off"
+      value=""
+    />
+  </div>
+  <div class="grid gap-5 md:grid-cols-2 md:gap-6">
+    <div class="grid gap-2">
+      <label for="name" class="text-sm font-semibold text-primary">
+        {content.nameLabel}
+      </label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        placeholder={content.namePlaceholder}
+        class="h-12 w-full rounded-lg border border-border bg-surface px-4 py-3 text-base text-foreground placeholder:text-muted/70 transition-[border-color,box-shadow] duration-200 hover:border-primary-light focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 user-invalid:border-red-700 user-invalid:ring-2 user-invalid:ring-red-700/20 aria-invalid:border-red-700 aria-invalid:ring-2 aria-invalid:ring-red-700/20"
+      />
+    </div>
+
+    <div class="grid gap-2">
+      <label for="email" class="text-sm font-semibold text-primary">
+        {content.emailLabel}
+      </label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder={content.emailPlaceholder}
+        class="h-12 w-full rounded-lg border border-border bg-surface px-4 py-3 text-base text-foreground placeholder:text-muted/70 transition-[border-color,box-shadow] duration-200 hover:border-primary-light focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 user-invalid:border-red-700 user-invalid:ring-2 user-invalid:ring-red-700/20 aria-invalid:border-red-700 aria-invalid:ring-2 aria-invalid:ring-red-700/20"
+      />
+    </div>
+  </div>
+
+  <div class="grid gap-2">
+    <label for="subject" class="text-sm font-semibold text-primary">
+      {content.subjectLabel}
+    </label>
+    <div class="relative">
+      <select
+        id="subject"
+        name="subject"
+        required
+        class="h-12 w-full appearance-none rounded-lg border border-border bg-surface px-4 py-3 pe-12 text-base text-foreground transition-[border-color,box-shadow] duration-200 hover:border-primary-light focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 user-invalid:border-red-700 user-invalid:ring-2 user-invalid:ring-red-700/20"
+      >
+        <option value="" disabled selected>
+          {content.subjectPlaceholder}
+        </option>
+        <option value="general">{content.subjects.general}</option>
+        <option value="donations">{content.subjects.donations}</option>
+        <option value="education">{content.subjects.education}</option>
+        <option value="islam">{content.subjects.islam}</option>
+        <option value="community">{content.subjects.community}</option>
+        <option value="other">{content.subjects.other}</option>
+      </select>
+      <ChevronDown
+        aria-hidden="true"
+        size={18}
+        stroke-width={1.8}
+        class="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-muted"
+      />
+    </div>
+  </div>
+
+  <div class="grid gap-2">
+    <label for="message" class="text-sm font-semibold text-primary">
+      {content.messageLabel}
+    </label>
+    <textarea
+      id="message"
+      name="message"
+      rows="5"
+      minlength="10"
+      maxlength="1000"
+      required
+      placeholder={content.messagePlaceholder}
+      class="min-h-[170px] w-full resize-y rounded-lg border border-border bg-surface px-4 py-3 text-base leading-relaxed text-foreground placeholder:text-muted/70 transition-[border-color,box-shadow] duration-200 hover:border-primary-light focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 user-invalid:border-red-700 user-invalid:ring-2 user-invalid:ring-red-700/20"
+    ></textarea>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <input
+      type="checkbox"
+      id="privacy"
+      name="privacy"
+      required
+      class="size-5 shrink-0 rounded border-border text-primary accent-primary focus:ring-2 focus:ring-focus"
+    />
+    <label for="privacy" class="text-sm leading-relaxed text-muted">
+      {content.privacyLabel}{" "}
+      <a
+        href={privacyPath}
+        class="font-semibold text-primary underline decoration-accent underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        {content.privacyLinkLabel}
+      </a>
+    </label>
+  </div>
+
+  <button
+    id="submit-button"
+    type="submit"
+    disabled
+    aria-disabled="true"
+    class="relative min-h-12 w-full rounded-lg bg-primary px-6 py-3 text-sm font-bold text-white transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0 disabled:pe-12"
+    data-submit-label={content.submitLabel}
+    data-submitting-label={content.submittingLabel}
+  >
+    {content.submitLabel}
+  </button>
+  <noscript>
+    <p class="text-sm font-medium text-muted">{content.noScriptMessage}</p>
+  </noscript>
+  <p
+    id="form-feedback"
+    role="status"
+    aria-live="polite"
+    class="text-sm font-medium"
+    data-success-message={content.successMessage}
+    data-error-message={content.errorMessage}
+    data-validation-error-message={content.validationErrorMessage}
+    data-rate-limit-message={content.rateLimitMessage}
+  ></p>
+</form>
+
+<style>
+  #submit-button[data-submitting]:disabled::after {
+    position: absolute;
+    inset-inline-end: 1.25rem;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgb(255 255 255 / 45%);
+    border-top-color: white;
+    border-radius: 9999px;
+    content: "";
+    animation: contact-form-spin 700ms linear infinite;
+  }
+
+  #form-feedback {
+    margin: 0;
+  }
+
+  #form-feedback:empty {
+    display: none;
+  }
+
+  @keyframes contact-form-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #submit-button[data-submitting]:disabled::after {
+      animation-duration: 1.5s;
+    }
+  }
+</style>
+
+<script>
+  import { contactSchema } from "@/schemas/contact.schema";
+  import { actions } from "astro:actions";
+
+  type FormStatus = "idle" | "loading" | "success" | "error";
+
+  let status: FormStatus = "idle";
+
+  const form = document.getElementById("contact-form");
+  const submitButtonElement = document.getElementById("submit-button");
+  const feedbackElement = document.getElementById("form-feedback");
+
+  if (
+    form instanceof HTMLFormElement &&
+    submitButtonElement instanceof HTMLButtonElement &&
+    feedbackElement instanceof HTMLParagraphElement
+  ) {
+    const submitLabel = submitButtonElement.dataset.submitLabel ?? "";
+    const submittingLabel = submitButtonElement.dataset.submittingLabel ?? "";
+    const successMessage = feedbackElement.dataset.successMessage ?? "";
+    const errorMessage = feedbackElement.dataset.errorMessage ?? "";
+    const validationErrorMessage =
+      feedbackElement.dataset.validationErrorMessage ?? "";
+    const rateLimitMessage = feedbackElement.dataset.rateLimitMessage ?? "";
+
+    const setStatus = (newStatus: FormStatus, message: string): void => {
+      status = newStatus;
+      feedbackElement.textContent = message;
+      feedbackElement.classList.remove("text-red-700", "text-green-700");
+      if (newStatus === "success") {
+        feedbackElement.classList.add("text-green-700");
+      }
+      if (newStatus === "error") {
+        feedbackElement.classList.add("text-red-700");
+      }
+      if (newStatus === "loading") {
+        submitButtonElement.disabled = true;
+        submitButtonElement.setAttribute("aria-disabled", "true");
+        submitButtonElement.toggleAttribute("data-submitting", true);
+        submitButtonElement.textContent = submittingLabel;
+      } else {
+        submitButtonElement.disabled = false;
+        submitButtonElement.removeAttribute("aria-disabled");
+        submitButtonElement.toggleAttribute("data-submitting", false);
+        submitButtonElement.textContent = submitLabel;
+      }
+    };
+
+    submitButtonElement.disabled = false;
+    submitButtonElement.removeAttribute("aria-disabled");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (status === "loading") {
+        return;
+      }
+      // FormData para capturar los datos.
+      const formData = new FormData(form);
+      // convertimos FormData en un objeto JavaScript
+      const formValues = Object.fromEntries(formData);
+      // Validamos el objeto con Zod
+      const result = contactSchema.safeParse(formValues);
+      // primera guard clause para controlar errores
+      if (!result.success) {
+        setStatus("error", validationErrorMessage);
+        return;
+      }
+      // segunda guard clause servidor
+      setStatus("loading", "");
+
+      try {
+        const { data, error } = await actions.sendContact(result.data);
+
+        if (error) {
+          const errorCode =
+            typeof error === "object" && error !== null && "code" in error
+              ? String(error.code)
+              : "";
+          const isRateLimited =
+            errorCode === "TOO_MANY_REQUESTS" ||
+            errorCode === "RATE_LIMITED" ||
+            errorCode === "429";
+          setStatus("error", isRateLimited ? rateLimitMessage : errorMessage);
+          return;
+        }
+        setStatus("success", successMessage);
+        form.reset();
+        console.log(data);
+      } catch (error) {
+        setStatus("error", errorMessage);
+      }
+    });
+  }
+</script>

@@ -34,6 +34,8 @@ export const ca: Dictionary = {
     brandDescription:
       "Un espai de fe, coneixement i comunitat a Barcelona des de 1999.",
     legalComingSoon: "Enllaços legals pròximament",
+    legalNotice: "Avís legal",
+    privacyPolicy: "Política de privacitat",
     rightsReserved: "Tots els drets reservats",
     developerCredit: "Lloc web desenvolupat per normanleyva.dev",
   },
@@ -152,17 +154,48 @@ export const ca: Dictionary = {
   contact: {
     metaTitle: "Contacte | Masjid Hamza",
     metaDescription:
-      "Troba pròximament la informació oficial per contactar amb Masjid Hamza al Clot, Barcelona.",
+      "Posa't en contacte amb Masjid Hamza al Clot, Barcelona, a través del nostre formulari.",
     headerTitle: "Som aquí per escoltar-te",
     headerDescription:
-      "Troba pròximament la informació oficial per contactar amb Masjid Hamza al Clot, Barcelona.",
+      "Posa't en contacte amb Masjid Hamza al Clot, Barcelona. Explica'ns com et podem ajudar.",
     statusLabel: "El Clot · Barcelona",
     statusTitle: "Els canals de contacte es publicaran pròximament.",
     statusDescription:
       "Estem preparant una pàgina de contacte clara i accessible. Fins aleshores, no mostrem dades que encara no hagin estat confirmades per la comunitat.",
     locationEyebrow: "El Clot · Barcelona",
     futureFormNote:
-      "Aquesta pàgina està preparada per incorporar un formulari de contacte en una fase posterior.",
+      "Completa el formulari amb la teva consulta. La funcionalitat d'enviament s'activarà en una fase posterior.",
+    form: {
+      formLabel: "Formulari de contacte",
+      nameLabel: "Nom",
+      namePlaceholder: "El teu nom",
+      emailLabel: "Correu electrònic",
+      emailPlaceholder: "tu@exemple.cat",
+      subjectLabel: "Assumpte",
+      subjectPlaceholder: "Selecciona un assumpte",
+      subjects: {
+        general: "Informació general",
+        donations: "Donacions",
+        education: "Formació i activitats",
+        islam: "Consultes sobre l'islam",
+        community: "Visites i col·laboració",
+        other: "Altres",
+      },
+      messageLabel: "Missatge",
+      messagePlaceholder: "Escriu el teu missatge",
+      privacyLabel: "He llegit i accepto la",
+      privacyLinkLabel: "política de privacitat",
+      submitLabel: "Enviar missatge",
+      noScriptMessage:
+        "Per enviar aquest formulari cal activar JavaScript. No s'enviarà cap dada mentre JavaScript estigui desactivat.",
+      emailHeading: "Nou missatge des del formulari de contacte",
+      submittingLabel: "Enviant el missatge...",
+      successMessage: "El missatge s'ha enviat correctament.",
+      errorMessage: "No s'ha pogut enviar el missatge.",
+      validationErrorMessage: "Revisa els camps del formulari.",
+      rateLimitMessage:
+        "Has fet massa intents. Torna-ho a provar d'aquí a un minut.",
+    },
   },
   donations: {
     metaTitle: "Donacions | Masjid Hamza",
@@ -186,6 +219,96 @@ export const ca: Dictionary = {
     copyIban: "Copia l'IBAN",
     copiedIban: "IBAN copiat!",
     copyError: "No s'ha pogut copiar",
-    copyManual: "No s'ha pogut copiar l'IBAN. Pots seleccionar-lo i copiar-lo manualment.",
+    copyManual:
+      "No s'ha pogut copiar l'IBAN. Pots seleccionar-lo i copiar-lo manualment.",
+  },
+  legalNotice: {
+    metaTitle: "Avís legal | Masjid Hamza",
+    metaDescription:
+      "Informació legal i registral de MEZQUITA HAMZA, entitat religiosa amb domicili a Barcelona.",
+    headerTitle: "Avís legal",
+    introduction:
+      "Aquest lloc web és titularitat de l'entitat religiosa MEZQUITA HAMZA.",
+    entitySectionTitle: "Identificació de la titular",
+    entityNameLabel: "Raó social",
+    nifLabel: "NIF",
+    addressLabel: "Domicili social i fiscal",
+    emailLabel: "Correu electrònic",
+    websiteLabel: "Lloc web",
+    registrationSectionTitle: "Informació registral",
+    registrationNumberLabel: "Número d'inscripció",
+    previousRegistrationNumberLabel: "Número d'inscripció antic",
+    registrationDateLabel: "Data d'inscripció",
+    registrationDate: "6 de març de 2001",
+    registryLabel: "Registre",
+    registryName:
+      "Registre d'Entitats Religioses del Ministeri de la Presidència, Justícia i Relacions amb les Corts.",
+    registrySourceLabel: "Consultar la fitxa oficial del registre",
+    representativesNote:
+      "No es publiquen dades dels representants legals en aquest lloc web sense autorització expressa.",
+  },
+  privacyPolicy: {
+    metaTitle: "Política de privacitat | Masjid Hamza",
+    metaDescription:
+      "Informació sobre el tractament de dades personals del lloc web de Masjid Hamza.",
+    headerTitle: "Política de privacitat",
+    introduction:
+      "Aquesta política explica com es tracten les dades personals en aquest lloc web i quins aspectes resten pendents de confirmació per part de l'entitat.",
+    sections: [
+      {
+        title: "Responsable del tractament",
+        paragraphs: [
+          "El responsable és MEZQUITA HAMZA, amb NIF G64196280 i domicili social i fiscal al carrer d'Almenara Alta, 12, 08026 Barcelona, Espanya. Per a qüestions relacionades amb dades personals: mezquitahamzabcn@gmail.com.",
+        ],
+      },
+      {
+        title: "Dades i finalitats",
+        paragraphs: [
+          "El formulari de contacte pot tractar el nom, l'adreça de correu electrònic, l'assumpte, el contingut del missatge, l'idioma seleccionat i la constància de l'acceptació de la política. La finalitat és gestionar i respondre les consultes rebudes, així com protegir el servei davant d'enviaments automatitzats o abusius.",
+        ],
+      },
+      {
+        title: "Base jurídica",
+        paragraphs: [
+          "La base jurídica prevista per a la resposta a les consultes és el consentiment de la persona interessada, expressat mitjançant el formulari. La prevenció de l'abús i la seguretat tècnica poden basar-se en l'interès legítim. Aquestes bases i la seva aplicació concreta han de ser confirmades per l'entitat i revisades jurídicament.",
+        ],
+      },
+      {
+        title: "Dades que poden revelar creences religioses",
+        paragraphs: [
+          "El contingut d'una consulta podria revelar, voluntàriament, informació sobre les creences religioses de la persona. Es recomana no incloure dades sensibles que no siguin necessàries. La base habilitant específica de l'article 9 del RGPD i les mesures aplicables requereixen confirmació jurídica abans de la posada en producció.",
+        ],
+      },
+      {
+        title: "Proveïdors i destinataris",
+        paragraphs: [
+          "Resend presta el servei tècnic d'enviament del correu. Vercel allotja i executa la infraestructura de l'aplicació, incloses les peticions de les Actions. El missatge es lliura a la bústia mezquitahamzabcn@gmail.com, gestionada amb Gmail. Els rols contractuals, els subencarregats i les condicions aplicables han de ser verificats amb cada proveïdor.",
+        ],
+      },
+      {
+        title: "Conservació i transferències internacionals",
+        paragraphs: [
+          "Les dades es conservaran durant el temps necessari per respondre i gestionar la consulta i, si escau, durant els terminis legals aplicables. No es publica un termini concret fins que l'entitat el validi. Resend, Vercel i Google poden implicar tractaments o transferències internacionals; les regions, garanties, clàusules contractuals i subencarregats s'han de confirmar abans del llançament.",
+        ],
+      },
+      {
+        title: "Drets",
+        paragraphs: [
+          "La persona interessada pot sol·licitar l'accés, la rectificació, la supressió, la limitació, l'oposició i, quan correspongui, la portabilitat de les seves dades, així com retirar el consentiment. Pot exercir-los escrivint a mezquitahamzabcn@gmail.com i té dret a presentar una reclamació davant l'autoritat de control competent.",
+        ],
+      },
+      {
+        title: "Cookies i tecnologies de tercers",
+        paragraphs: [
+          "No s'han identificat cookies pròpies d'analítica, publicitat ni píxels de seguiment en el codi actual. La pàgina d'horaris incorpora un iframe de MAWAQIT, que pot generar peticions o cookies de tercers segons la seva configuració. Google Maps, IslamicFundraising, Resend, Gmail i Vercel també poden aplicar les seves pròpies polítiques quan s'utilitzen els seus serveis. Cal confirmar-ne el comportament i determinar si cal un mecanisme de consentiment abans de publicar.",
+        ],
+      },
+      {
+        title: "Revisió pendent",
+        paragraphs: [
+          "Aquesta informació és una base de treball i requereix validació per part de MEZQUITA HAMZA i assessorament jurídic abans del llançament públic, especialment pel que fa a terminis de conservació, contractes amb proveïdors, transferències internacionals, dades de categoria especial i cookies de tercers.",
+        ],
+      },
+    ],
   },
 };

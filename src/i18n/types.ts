@@ -36,8 +36,43 @@ export interface FooterDictionary {
   campaignCta: string;
   brandDescription: string;
   legalComingSoon: string;
+  legalNotice: string;
+  privacyPolicy: string;
   rightsReserved: string;
   developerCredit: string;
+}
+
+export interface LegalNoticeDictionary {
+  metaTitle: string;
+  metaDescription: string;
+  headerTitle: string;
+  introduction: string;
+  entitySectionTitle: string;
+  entityNameLabel: string;
+  nifLabel: string;
+  addressLabel: string;
+  emailLabel: string;
+  websiteLabel: string;
+  registrationSectionTitle: string;
+  registrationNumberLabel: string;
+  previousRegistrationNumberLabel: string;
+  registrationDateLabel: string;
+  registrationDate: string;
+  registryLabel: string;
+  registryName: string;
+  registrySourceLabel: string;
+  representativesNote: string;
+}
+
+export interface PrivacyPolicyDictionary {
+  metaTitle: string;
+  metaDescription: string;
+  headerTitle: string;
+  introduction: string;
+  sections: Array<{
+    title: string;
+    paragraphs: string[];
+  }>;
 }
 
 export interface HomeDictionary {
@@ -116,6 +151,37 @@ export interface PrayerTimesDictionary {
 export interface ContactDictionary extends InstitutionalPageDictionary {
   locationEyebrow: string;
   futureFormNote: string;
+  form: ContactFormDictionary;
+}
+
+export interface ContactFormDictionary {
+  formLabel: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  subjectLabel: string;
+  subjectPlaceholder: string;
+  subjects: {
+    general: string;
+    donations: string;
+    education: string;
+    islam: string;
+    community: string;
+    other: string;
+  };
+  messageLabel: string;
+  messagePlaceholder: string;
+  privacyLabel: string;
+  privacyLinkLabel: string;
+  submitLabel: string;
+  noScriptMessage: string;
+  emailHeading: string;
+  submittingLabel: string;
+  successMessage: string;
+  errorMessage: string;
+  validationErrorMessage: string;
+  rateLimitMessage: string;
 }
 
 export interface DonationsDictionary {
@@ -173,5 +239,7 @@ export interface Dictionary {
   activities: InstitutionalPageDictionary;
   contact: ContactDictionary;
   donations: DonationsDictionary;
+  legalNotice: LegalNoticeDictionary;
+  privacyPolicy: PrivacyPolicyDictionary;
   blog: BlogDictionary;
 }

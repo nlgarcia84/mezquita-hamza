@@ -1,0 +1,88 @@
+---
+import PageHeader from "@/components/ui/PageHeader.astro";
+import type { LegalNoticeDictionary } from "@/i18n/types";
+
+interface Props {
+  content: LegalNoticeDictionary;
+}
+
+const { content } = Astro.props;
+const registryUrl =
+  "https://maper.mjusticia.gob.es/Maper/DetalleEntidadReligiosa.action?numeroInscripcion=001333";
+---
+
+<PageHeader title={content.headerTitle} description={content.introduction} />
+
+<section class="bg-surface-warm">
+  <div class="mx-auto max-w-4xl px-5 py-16 lg:px-8 lg:py-24">
+    <div class="grid gap-10 rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10">
+      <section aria-labelledby="legal-entity-title">
+        <h2 id="legal-entity-title" class="font-display text-2xl text-primary sm:text-3xl">
+          {content.entitySectionTitle}
+        </h2>
+        <dl class="mt-7 grid gap-5 text-sm leading-relaxed">
+          <div>
+            <dt class="font-semibold text-primary">{content.entityNameLabel}</dt>
+            <dd class="mt-1 text-muted">MEZQUITA HAMZA</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-primary">{content.nifLabel}</dt>
+            <dd class="mt-1 text-muted">G64196280</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-primary">{content.addressLabel}</dt>
+            <dd class="mt-1 text-muted">Calle Almenara Alta, 12, 08026 Barcelona, España</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-primary">{content.emailLabel}</dt>
+            <dd class="mt-1">
+              <a class="text-primary underline decoration-accent underline-offset-4" href="mailto:mezquitahamzabcn@gmail.com">
+                mezquitahamzabcn@gmail.com
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-primary">{content.websiteLabel}</dt>
+            <dd class="mt-1 text-muted">https://www.masjidhamza.cat</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="legal-registration-title">
+        <h2 id="legal-registration-title" class="font-display text-2xl text-primary sm:text-3xl">
+          {content.registrationSectionTitle}
+        </h2>
+        <dl class="mt-7 grid gap-5 text-sm leading-relaxed">
+          <div>
+            <dt class="font-semibold text-primary">{content.registrationNumberLabel}</dt>
+            <dd class="mt-1 text-muted">001333</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-primary">{content.previousRegistrationNumberLabel}</dt>
+            <dd class="mt-1 text-muted">547-SE/A</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-primary">{content.registrationDateLabel}</dt>
+            <dd class="mt-1 text-muted">{content.registrationDate}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-primary">{content.registryLabel}</dt>
+            <dd class="mt-1 text-muted">{content.registryName}</dd>
+          </div>
+        </dl>
+        <a
+          href={registryUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-7 inline-flex min-h-11 items-center rounded-sm font-semibold text-primary underline decoration-accent underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+        >
+          {content.registrySourceLabel}
+        </a>
+      </section>
+
+      <p class="border-t border-border pt-6 text-sm leading-relaxed text-muted lg:col-span-2">
+        {content.representativesNote}
+      </p>
+    </div>
+  </div>
+</section>

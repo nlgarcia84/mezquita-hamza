@@ -1,0 +1,12 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import LegalNoticePage from "@/components/pages/LegalNoticePage.astro";
+import { getDictionary, getLocale } from "@/i18n/utils";
+
+const locale = getLocale(Astro.currentLocale);
+const dictionary = getDictionary(locale);
+---
+
+<MainLayout title={dictionary.legalNotice.metaTitle} description={dictionary.legalNotice.metaDescription}>
+  <LegalNoticePage content={dictionary.legalNotice} />
+</MainLayout>
