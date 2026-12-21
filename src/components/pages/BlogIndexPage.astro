@@ -19,12 +19,17 @@ const localizedPaths = {
   es: getLocalizedPath("/blog", "es"),
   ar: getLocalizedPath("/blog", "ar"),
 };
+const homePath = getLocalizedPath("/", locale);
 ---
 
 <MainLayout
   title={dictionary.blog.metaTitle}
   description={dictionary.blog.metaDescription}
   localizedPaths={localizedPaths}
+  breadcrumbs={[
+    { name: "Masjid Hamza", item: new URL(homePath, Astro.site ?? Astro.url).toString() },
+    { name: dictionary.nav.blog },
+  ]}
 >
   <PageHeader
     eyebrow={dictionary.blog.eyebrow}

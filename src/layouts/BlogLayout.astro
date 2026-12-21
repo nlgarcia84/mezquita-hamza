@@ -22,12 +22,39 @@ const formattedDate = new Intl.DateTimeFormat(formatterLocale, {
   year: "numeric",
   timeZone: "UTC",
 }).format(date);
+const seoPath = (path: string) =>
+  path === "/" || path.endsWith("/") ? path : `${path}/`;
+const articleUrl = new URL(seoPath(Astro.url.pathname), Astro.site ?? Astro.url).toString();
+const blogUrl = new URL(
+  seoPath(getLocalizedPath("/blog", locale)),
+  Astro.site ?? Astro.url,
+).toString();
+const articleStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: date.toISOString(),
+  author: {
+    "@type": "Person",
+    name: author,
+  },
+  mainEntityOfPage: articleUrl,
+  inLanguage: locale,
+};
 ---
 
 <MainLayout
   title={post.data.title}
   description={post.data.description}
   localizedPaths={localizedPaths}
+  socialImage={post.data.image}
+  structuredData={[articleStructuredData]}
+  breadcrumbs={[
+    { name: "Masjid Hamza", item: new URL("/", Astro.site ?? Astro.url).toString() },
+    { name: dictionary.nav.blog, item: blogUrl },
+    { name: post.data.title },
+  ]}
 >
   <div class="bg-surface-warm">
     <div class="mx-auto max-w-4xl px-6 py-12 lg:px-8 lg:py-20">
