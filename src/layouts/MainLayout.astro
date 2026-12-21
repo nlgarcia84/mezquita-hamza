@@ -1,5 +1,8 @@
 ---
 import "@/styles/global.css";
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import logo from "@/assets/images/logo.png";
 import Navbar from "@/components/layout/Navbar.astro";
 import Footer from "@/components/layout/Footer.astro";
 import BackToTop from "@/components/layout/BackToTop.astro";
@@ -11,8 +14,18 @@ interface Props {
   title: string;
   description: string;
   localizedPaths?: Partial<Record<Locale, string>>;
+  socialImage?: ImageMetadata;
+  structuredData?: Record<string, unknown>[];
+  breadcrumbs?: { name: string; item?: string }[];
 }
-const { title, description, localizedPaths } = Astro.props;
+const {
+  title,
+  description,
+  localizedPaths,
+  socialImage = logo,
+  structuredData = [],
+  breadcrumbs,
+} = Astro.props;
 
 const locale = getLocale(Astro.currentLocale);
 const currentPath = Astro.url.pathname;
@@ -29,6 +42,42 @@ const alternateLinks = locales.flatMap((targetLocale) => {
 const defaultAlternate = alternateLinks.find(
   (alternate) => alternate.locale === defaultLocale,
 );
+const optimizedSocialImage = await getImage({
+  src: socialImage,
+  format: "png",
+  width: 1200,
+});
+const socialImageUrl = new URL(optimizedSocialImage.src, Astro.site ?? Astro.url).toString();
+const mosqueStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Mosque",
+  "@id": new URL("/#mosque", Astro.site ?? Astro.url).toString(),
+  name: "Masjid Hamza",
+  url: new URL("/", Astro.site ?? Astro.url).toString(),
+  image: socialImageUrl,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Carrer d'Almenara Alta, 12",
+    addressLocality: "El Clot, Barcelona",
+  },
+};
+const breadcrumbStructuredData = breadcrumbs?.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumbs.map((breadcrumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: breadcrumb.name,
+        ...(breadcrumb.item ? { item: breadcrumb.item } : {}),
+      })),
+    }
+  : undefined;
+const allStructuredData = [
+  mosqueStructuredData,
+  ...structuredData,
+  ...(breadcrumbStructuredData ? [breadcrumbStructuredData] : []),
+];
 ---
 
 <!doctype html>
@@ -53,6 +102,8 @@ const defaultAlternate = alternateLinks.find(
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl.toString()} />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:alt" content={title} />
     <meta property="og:locale" content={localeConfig[locale].ogLocale} />
     {alternateLinks
       .filter((alternate) => alternate.locale !== locale)
@@ -62,6 +113,14 @@ const defaultAlternate = alternateLinks.find(
           content={localeConfig[alternate.locale].ogLocale}
         />
       ))}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageUrl} />
+    <meta name="twitter:image:alt" content={title} />
+    {allStructuredData.map((data) => (
+      <script type="application/ld+json" set:html={JSON.stringify(data)} />
+    ))}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <title>{title}</title>

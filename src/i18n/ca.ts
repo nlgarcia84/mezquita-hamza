@@ -38,8 +38,8 @@ export const ca: Dictionary = {
     developerCredit: "Lloc web desenvolupat per normanleyva.dev",
   },
   home: {
-    metaTitle: "Masjid Hamza | Barcelona",
-    metaDescription: "Mesquita Hamza, al servei de la comunitat des de 1999.",
+    metaTitle: "Mesquita Hamza a El Clot, Barcelona | Des de 1999",
+    metaDescription: "Mesquita Hamza al servei de la comunitat del Clot de Barcelona des de 1999.",
     hero: {
       eyebrow: "Barcelona · Des de 1999",
       titleBefore: "Un espai de fe, comunitat i",
@@ -97,7 +97,7 @@ export const ca: Dictionary = {
     backToBlog: "Tornar al blog",
   },
   about: {
-    metaTitle: "Nosaltres | Masjid Hamza",
+    metaTitle: "Nosaltres | Mesquita Hamza al Clot, Barcelona",
     metaDescription:
       "Des de 1999, Masjid Hamza acompanya la seva comunitat al Clot, Barcelona, amb una història d'oració, aprenentatge, fraternitat i trobada.",
     eyebrow: "Des de 1999 · El Clot, Barcelona",
@@ -126,7 +126,7 @@ export const ca: Dictionary = {
     futureCta: "Ajuda'ns a construir el nostre futur",
   },
   schedules: {
-    metaTitle: "Horaris | Masjid Hamza",
+    metaTitle: "Horaris | Mesquita Hamza al Clot, Barcelona",
     metaDescription:
       "Consulta la informació oficial sobre els horaris de Masjid Hamza quan estigui disponible i validada per la comunitat.",
     headerTitle: "Horaris d'oració i atenció",
@@ -138,7 +138,7 @@ export const ca: Dictionary = {
       "Estem preparant aquesta secció per oferir informació clara i actualitzada sobre els horaris de la mesquita.",
   },
   activities: {
-    metaTitle: "Activitats | Masjid Hamza",
+    metaTitle: "Activitats | Mesquita Hamza a Barcelona",
     metaDescription:
       "Descobreix les activitats de la comunitat de Masjid Hamza quan la informació oficial estigui disponible.",
     headerTitle: "Activitats de la comunitat",
@@ -150,7 +150,7 @@ export const ca: Dictionary = {
       "Aquesta secció reunirà les activitats i propostes de la comunitat amb informació revisada per Masjid Hamza.",
   },
   contact: {
-    metaTitle: "Contacte | Masjid Hamza",
+    metaTitle: "Contacte | Mesquita Hamza al Clot, Barcelona",
     metaDescription:
       "Troba pròximament la informació oficial per contactar amb Masjid Hamza al Clot, Barcelona.",
     headerTitle: "Som aquí per escoltar-te",
@@ -165,7 +165,7 @@ export const ca: Dictionary = {
       "Aquesta pàgina està preparada per incorporar un formulari de contacte en una fase posterior.",
   },
   donations: {
-    metaTitle: "Donacions | Masjid Hamza",
+    metaTitle: "Donacions per a la Mesquita Hamza | Barcelona",
     metaDescription:
       "Contribueix a la compra de la nostra nova mesquita mitjançant una donació en línia o una transferència bancària.",
     headerTitle: "Dona suport al futur de la nostra comunitat",
