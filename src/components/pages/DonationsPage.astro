@@ -1,6 +1,5 @@
 ---
 import PageHeader from "@/components/ui/PageHeader.astro";
-import GeometricPattern from "@/components/ui/GeometricPattern.astro";
 import { donations } from "@/data/donations";
 import Button from "@/components/ui/Button.astro";
 import { ArrowUpRight, Check, CircleExclamationPoint, Copy } from "@lucide/astro";
@@ -24,9 +23,8 @@ const { copyIban, copiedIban, copyError, copyManual: copyManualText } =
 />
 
 <section class="bg-surface-warm" aria-label={dictionary.donations.headerTitle}>
-  <div class="mx-auto grid max-w-6xl gap-6 px-6 py-12 sm:gap-8 sm:py-16 lg:grid-cols-2 lg:px-8 lg:py-20">
-    <article class="relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-primary p-7 text-white shadow-sm sm:p-9">
-      <GeometricPattern class="inset-0 z-[-1] opacity-10" />
+  <div class="mx-auto grid max-w-7xl gap-12 px-6 py-12 sm:gap-16 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:py-20">
+    <article class="flex h-full min-w-0 flex-col bg-primary p-7 text-white sm:p-10">
       <div class="relative flex flex-1 flex-col">
         <p class="text-xs font-semibold uppercase tracking-[0.16em] text-accent-light">
           {dictionary.donations.onlineEyebrow}
@@ -53,7 +51,7 @@ const { copyIban, copiedIban, copyError, copyManual: copyManualText } =
       </div>
     </article>
 
-    <article class="flex h-full min-w-0 flex-col rounded-2xl border border-border bg-surface p-7 shadow-sm sm:p-9">
+    <article class="flex h-full min-w-0 flex-col border-t border-border bg-surface pt-6 sm:pt-8">
       <p class="text-xs font-semibold uppercase tracking-[0.16em] text-accent-dark">
         {dictionary.donations.bankEyebrow}
       </p>

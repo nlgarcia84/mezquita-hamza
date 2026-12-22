@@ -16,13 +16,14 @@ import LanguageSwitcher from "@/components/layout/LanguageSwitcher.astro";
 interface Props {
   locale: Locale;
   localizedPaths?: Partial<Record<Locale, string>>;
+  overlay?: boolean;
 }
 interface NavLink {
   key: keyof NavDictionary;
   href: string;
 }
 
-const { locale, localizedPaths } = Astro.props;
+const { locale, localizedPaths, overlay = false } = Astro.props;
 
 const dictionary = getDictionary(locale);
 
@@ -43,10 +44,16 @@ const localizedPath = (href: string) =>
 
 <header
   id="site-header"
-  class="sticky top-0 z-50 border-b border-border/70 bg-surface transition-[background-color,box-shadow,backdrop-filter] duration-300 motion-reduce:transition-none"
+  data-overlay={overlay ? "true" : "false"}
+  class:list={[
+    "z-50 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 motion-reduce:transition-none",
+    overlay
+      ? "absolute inset-x-0 top-0 border-transparent bg-transparent text-white"
+      : "sticky top-0 border-border/60 bg-background/95 text-foreground backdrop-blur-md",
+  ]}
 >
   <!-- Barra institucional -->
-  <div class="hidden bg-primary text-white md:block">
+  <div class:list={["hidden md:block", overlay ? "bg-black/20 text-white" : "bg-primary text-white"]}>
     <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5 text-xs font-medium lg:px-8">
       <div class="flex items-center gap-2">
         <MapPin size={14} class="text-accent" aria-hidden="true" />
@@ -59,15 +66,17 @@ const localizedPath = (href: string) =>
 
   <!-- Navegación principal -->
   <nav
+    id="main-navigation"
     aria-label={dictionary.nav.mainNavigation}
-    class="mx-auto flex max-w-7xl items-center gap-6 px-6 py-3 lg:gap-8 lg:px-8"
+    class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 transition-[padding] duration-300 md:gap-6 md:px-6 md:py-4 lg:gap-8 lg:px-8 motion-reduce:transition-none"
   >
     <!-- Logotipo -->
     <a href={localizedPath("/")} aria-label={dictionary.nav.logoLabel}>
       <Image
         src={logo}
         alt="Masjid Hamza"
-        class="h-14 w-auto object-contain md:h-16"
+        id="site-logo"
+        class:list={["h-14 w-auto shrink-0 object-contain transition-[height] duration-300 md:h-16 motion-reduce:transition-none", overlay ? "brightness-0 invert" : ""]}
       />
     </a>
 
@@ -84,12 +93,19 @@ const localizedPath = (href: string) =>
                 : undefined
             }
             class:list={[
-              "text-sm transition-colors duration-200 hover:text-primary",
+              "text-sm transition-colors duration-200",
               {
-                "text-primary font-semibold":
+                "font-semibold":
                   currentRouteKey === getSiteRouteKey(link.href) ||
                   (link.key === "blog" && currentIsBlogPath),
-                "text-muted font-medium":
+                "font-medium":
+                  currentRouteKey !== getSiteRouteKey(link.href) &&
+                  !(link.key === "blog" && currentIsBlogPath),
+                "text-white hover:text-white": overlay,
+                "text-primary hover:text-primary": !overlay &&
+                  (currentRouteKey === getSiteRouteKey(link.href) ||
+                    (link.key === "blog" && currentIsBlogPath)),
+                "text-muted hover:text-primary": !overlay &&
                   currentRouteKey !== getSiteRouteKey(link.href) &&
                   !(link.key === "blog" && currentIsBlogPath),
               },
@@ -101,11 +117,11 @@ const localizedPath = (href: string) =>
       ))}
     </ul>
 
-    <LanguageSwitcher locale={locale} localizedPaths={localizedPaths} />
+    <LanguageSwitcher locale={locale} localizedPaths={localizedPaths} overlay={overlay} />
 
     <!-- Botón de donaciones desktop -->
     <div class="hidden lg:block">
-      <Button href={localizedPath("/donaciones")}>
+      <Button href={localizedPath("/donaciones")} variant={overlay ? "accent" : "primary"}>
         <Heart size={18} aria-hidden="true" />
         {dictionary.nav.donations}
       </Button>
@@ -117,7 +133,10 @@ const localizedPath = (href: string) =>
     <button
       id="menu-toggle"
       type="button"
-      class="ms-auto cursor-pointer rounded-md p-2 text-primary transition-colors hover:bg-background lg:hidden"
+      class:list={[
+        "ms-auto cursor-pointer rounded-md p-2 transition-[background-color,transform] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light active:scale-95 lg:hidden",
+        overlay ? "text-white hover:bg-white/10" : "text-primary hover:bg-background",
+      ]}
       aria-label={dictionary.nav.openMenu}
       aria-expanded="false"
       aria-controls="mobile-menu"
@@ -134,10 +153,13 @@ const localizedPath = (href: string) =>
     id="mobile-menu"
     aria-label={dictionary.nav.mobileNavigation}
     aria-hidden="true"
-    class="pointer-events-none invisible absolute left-0 right-0 top-full -translate-y-4 border-t border-border bg-surface px-6 py-4 opacity-0 shadow-lg shadow-primary/10 transition-[opacity,translate,visibility] duration-300 ease-out motion-reduce:transition-none lg:hidden"
+    class:list={[
+      "pointer-events-none invisible absolute left-0 right-0 top-full -translate-y-4 border-t px-6 py-3 opacity-0 transition-[opacity,translate,visibility] duration-300 ease-out motion-reduce:transition-none lg:hidden",
+      overlay ? "border-white/15 bg-primary-dark shadow-black/20" : "border-border bg-background shadow-primary/10",
+    ]}
     inert
   >
-    <ul class="flex flex-col gap-1">
+    <ul class="flex flex-col gap-0">
       {navLinks.map((link) => (
         <li>
           <a
@@ -149,12 +171,12 @@ const localizedPath = (href: string) =>
                 : undefined
             }
             class:list={[
-              "block rounded-md px-4 py-3 text-sm transition-colors duration-200",
+              "block min-h-11 rounded-md border-s-2 border-transparent px-4 py-3 text-sm transition-[background-color,border-color,color] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-light active:bg-white/10",
               {
-                "bg-background font-semibold text-primary":
+                "border-accent font-semibold text-accent":
                   currentRouteKey === getSiteRouteKey(link.href) ||
                     (link.key === "blog" && currentIsBlogPath),
-                "font-medium text-muted hover:bg-background hover:text-primary":
+                "font-medium text-[#F5F1E8] hover:bg-white/10 hover:text-[#F5F1E8]":
                   currentRouteKey !== getSiteRouteKey(link.href) &&
                     !(link.key === "blog" && currentIsBlogPath),
               },
@@ -166,17 +188,6 @@ const localizedPath = (href: string) =>
       ))}
     </ul>
 
-    <div class="mt-4">
-      <LanguageSwitcher locale={locale} mobile localizedPaths={localizedPaths} />
-    </div>
-
-    <!-- Botón de Donaciones en dispositivos móviles, anchura entera -->
-    <div class="mt-4">
-      <Button href={localizedPath("/donaciones")} fullWidth>
-        <Heart size={16} aria-hidden="true" />
-        {dictionary.nav.donations}
-      </Button>
-    </div>
   </nav>
 </header>
 
@@ -202,6 +213,8 @@ const localizedPath = (href: string) =>
       mobileMenu.classList.toggle("opacity-0", !isOpen);
       mobileMenu.classList.toggle("opacity-100", isOpen);
       mobileMenu.inert = !isOpen;
+      document.documentElement.classList.toggle("overflow-hidden", isOpen);
+      siteHeader?.setAttribute("data-menu-open", String(isOpen));
       mobileMenu.setAttribute("aria-hidden", String(!isOpen));
       menuToggle.setAttribute("aria-expanded", String(isOpen));
       menuToggle.setAttribute(
@@ -231,13 +244,40 @@ const localizedPath = (href: string) =>
         syncMenuState(false);
       }
     });
+
+    mobileMenu.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+      link.addEventListener("click", () => syncMenuState(false));
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      if (menuToggle.getAttribute("aria-expanded") !== "true") return;
+      const target = event.target;
+      if (target instanceof Node && !mobileMenu.contains(target) && !menuToggle.contains(target)) {
+        syncMenuState(false);
+      }
+    });
   }
 
   const siteHeader = document.getElementById("site-header");
+  const mainNavigation = document.getElementById("main-navigation");
+  const siteLogo = document.getElementById("site-logo");
 
-  if (siteHeader) {
+  if (siteHeader && mainNavigation && siteLogo) {
     const syncHeaderState = () => {
-      siteHeader.classList.toggle("bg-surface/90", window.scrollY > 24);
+      const isScrolled = window.scrollY > 24;
+      const isMobileViewport = window.matchMedia("(max-width: 1023px)").matches;
+      const isMobileOverlay = siteHeader.dataset.overlay === "true" && isMobileViewport;
+      const pinMobileOverlay = isMobileOverlay && isScrolled;
+      const compactMobileHeader = isMobileViewport && isScrolled;
+      siteHeader.classList.toggle("bg-surface/90", isScrolled && siteHeader.dataset.overlay !== "true");
+      siteHeader.classList.toggle("bg-primary-dark/95", isScrolled && siteHeader.dataset.overlay === "true");
+      siteHeader.classList.toggle("border-white/10", isScrolled && siteHeader.dataset.overlay === "true");
+      siteHeader.classList.toggle("fixed", pinMobileOverlay);
+      siteHeader.classList.toggle("absolute", siteHeader.dataset.overlay === "true" && !pinMobileOverlay);
+      mainNavigation.classList.toggle("py-2", compactMobileHeader);
+      mainNavigation.classList.toggle("py-3", !compactMobileHeader);
+      siteLogo.classList.toggle("h-12", compactMobileHeader);
+      siteLogo.classList.toggle("h-14", !compactMobileHeader);
       siteHeader.classList.toggle("backdrop-blur-md", window.scrollY > 24);
       siteHeader.classList.toggle("shadow-lg", window.scrollY > 24);
       siteHeader.classList.toggle("shadow-primary/10", window.scrollY > 24);
@@ -245,5 +285,35 @@ const localizedPath = (href: string) =>
 
     syncHeaderState();
     window.addEventListener("scroll", syncHeaderState, { passive: true });
+    window.addEventListener("resize", syncHeaderState, { passive: true });
   }
 </script>
+
+<style>
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  @media (max-width: 1023px) {
+    #site-header[data-menu-open="true"] {
+      background-color: #092820;
+      border-color: transparent;
+      color: #f5f1e8;
+    }
+
+    #site-header[data-menu-open="true"] #site-logo {
+      filter: brightness(0) invert(1);
+    }
+
+    #site-header[data-menu-open="true"] #mobile-menu {
+      background-color: #092820;
+      border-color: rgba(245, 241, 232, 0.12);
+    }
+  }
+
+  @supports (padding: env(safe-area-inset-top)) {
+    #site-header {
+      padding-top: env(safe-area-inset-top);
+    }
+  }
+</style>

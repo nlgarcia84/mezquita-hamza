@@ -8,9 +8,11 @@ interface Props {
   futureFormNote?: string;
   locale?: Locale;
   showPrayerTimes?: boolean;
+  location?: { address: string; mapsCta: string };
 }
 
-const { content, futureFormNote, locale, showPrayerTimes = false } = Astro.props;
+const { content, futureFormNote, locale, showPrayerTimes = false, location } = Astro.props;
+const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Carrer%20d%27Almenara%20Alta%2012%2C%20El%20Clot%2C%20Barcelona";
 ---
 
 <PageHeader title={content.headerTitle} description={content.headerDescription} />
@@ -19,19 +21,31 @@ const { content, futureFormNote, locale, showPrayerTimes = false } = Astro.props
   <PrayerTimes locale={locale} />
 ) : (
   <section class="bg-surface-warm">
-    <div class="mx-auto max-w-3xl px-6 py-16 text-center lg:px-8 lg:py-24">
-      <p class="text-xs font-semibold uppercase tracking-widest text-accent-dark">
-        {content.statusLabel}
-      </p>
-      <h2 class="mt-4 font-display text-3xl font-medium leading-tight text-primary sm:text-4xl">
-        {content.statusTitle}
-      </h2>
-      <p class="mt-6 text-lg leading-relaxed text-muted">
-        {content.statusDescription}
-      </p>
-      {futureFormNote && (
-        <p class="mt-5 text-sm leading-relaxed text-muted">{futureFormNote}</p>
-      )}
+    <div class="mx-auto grid max-w-7xl gap-12 px-6 py-14 lg:grid-cols-[0.65fr_1.35fr] lg:gap-20 lg:px-8 lg:py-20">
+      <aside class="border-t border-accent pt-5">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent-dark">
+          {content.statusLabel}
+        </p>
+      </aside>
+      <div class="max-w-3xl">
+        <h2 class="font-display text-3xl font-medium leading-tight text-primary sm:text-4xl lg:text-5xl">
+          {content.statusTitle}
+        </h2>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          {content.statusDescription}
+        </p>
+        {location && (
+          <div class="mt-10 border-t border-border pt-6">
+            <address class="whitespace-pre-line not-italic text-base leading-relaxed text-primary">{location.address}</address>
+            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex min-h-11 items-center border-b border-accent text-sm font-semibold text-primary transition-colors hover:text-primary-light focus-visible:outline-2 focus-visible:outline-offset-4">
+              {location.mapsCta} ↗
+            </a>
+          </div>
+        )}
+        {futureFormNote && (
+          <p class="mt-8 border-t border-border pt-5 text-sm leading-relaxed text-muted">{futureFormNote}</p>
+        )}
+      </div>
     </div>
   </section>
 )}

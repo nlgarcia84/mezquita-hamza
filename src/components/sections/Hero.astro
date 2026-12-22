@@ -1,9 +1,8 @@
 ---
 import { Image } from "astro:assets";
-import mezquitaInterior from "@/assets/images/mezquita-interior.png";
 import { ArrowRight, Heart } from "@lucide/astro";
 import Button from "@/components/ui/Button.astro";
-import GeometricPattern from "@/components/ui/GeometricPattern.astro";
+import mezquitaInterior from "@/assets/images/mezquita-interior.png";
 import { getDictionary } from "@/i18n/utils";
 import { getAvailableLocalizedPath, getFallbackPath } from "@/i18n/routes";
 import type { Locale } from "@/i18n/types";
@@ -18,98 +17,63 @@ const localizedPath = (href: string) =>
   getAvailableLocalizedPath(href, locale) ?? getFallbackPath(href);
 ---
 
-<section class="relative isolate overflow-hidden bg-surface-warm">
-  <!-- Patrón geométrico decorativo -->
-  <GeometricPattern class="inset-0 z-0 opacity-[0.06]" />
+<section class="relative isolate flex min-h-[100svh] overflow-hidden bg-primary-dark text-white" aria-labelledby="home-hero-title">
+  <Image
+    src={mezquitaInterior}
+    alt={dictionary.home.hero.imageAlt}
+    class="absolute inset-0 h-full w-full object-cover object-center"
+    format="webp"
+    quality={86}
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div class="absolute inset-0 bg-primary-dark/42" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-primary-dark/78 via-primary-dark/42 to-primary-dark/10" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-primary-dark/90 via-primary-dark/30 to-transparent" aria-hidden="true"></div>
 
-  <!-- Contenedor principal -->
-  <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-6 py-[3.25rem] lg:grid-cols-2 lg:gap-20 lg:px-8 lg:py-[5.5rem]">
-    <!-- Contenido textual -->
-    <div class="hero-enter min-w-0">
-      <div class="flex items-center gap-3">
-        <span class="h-px w-8 bg-accent" aria-hidden="true"></span>
-
-        <span class="text-xs font-semibold uppercase tracking-widest text-accent-dark">
-          {dictionary.home.hero.eyebrow}
-        </span>
-      </div>
-
-      <h1 class="mt-5 font-display text-4xl font-medium leading-[1.08] tracking-tight text-balance text-primary sm:text-5xl lg:text-[4rem]">
-        {dictionary.home.hero.titleBefore} <span class="italic">{dictionary.home.hero.titleEmphasis}</span>
+  <div class="relative z-10 mx-auto flex w-full max-w-7xl items-center px-6 py-24 sm:px-8 lg:items-end lg:px-8 lg:pb-24 lg:pt-40">
+    <div class="mx-auto w-full max-w-3xl text-center lg:mx-0 lg:text-start">
+      <h1 id="home-hero-title" class="mx-auto max-w-[20rem] font-display text-[clamp(3.35rem,7.2vw,7.5rem)] font-medium leading-[0.92] tracking-[-0.055em] text-balance text-white lg:mx-0 lg:max-w-none">
+        {dictionary.home.hero.titleBefore} <span class="italic text-accent-light">{dictionary.home.hero.titleEmphasis}</span>
       </h1>
 
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-foreground">
+      <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:mt-6 sm:text-lg lg:mx-0 lg:mt-7 lg:text-xl">
         {dictionary.home.hero.description}
       </p>
 
-      <!-- Acciones principales -->
-      <div class="mt-8 flex flex-wrap items-center gap-4">
-        <Button
-          href={localizedPath("/donaciones")}
-          variant="primary"
-          size="lg"
-          class="w-full transition-[color,background-color,transform] duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 sm:w-auto"
-        >
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 sm:mt-7 lg:mt-9 lg:justify-start">
+        <Button href={localizedPath("/donaciones")} variant="accent" size="lg" class="transition-[background-color,color,transform] duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
           <Heart size={18} aria-hidden="true" />
           {dictionary.home.hero.donateCta}
         </Button>
 
-        <Button
-          href={localizedPath("/nosotros")}
-          variant="ghost"
-          size="lg"
-          class="w-full transition-[color,background-color,transform] duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 sm:w-auto"
-        >
+        <Button href={localizedPath("/nosotros")} variant="ghost" size="lg" class="border-b border-white/70 px-0 pb-3 pt-0 text-white hover:border-white hover:text-white">
           {dictionary.home.hero.historyCta}
-          <ArrowRight
-            size={16}
-            class={locale === "ar" ? "rotate-180" : undefined}
-            aria-hidden="true"
-          />
+          <ArrowRight size={17} class={locale === "ar" ? "rotate-180" : undefined} aria-hidden="true" />
         </Button>
       </div>
-    </div>
-
-    <!-- Contenido visual -->
-    <div class="hero-enter hero-enter-delay min-w-0 overflow-hidden rounded-t-[50%_35%] rounded-b-2xl shadow-lg shadow-primary/10 ring-1 ring-primary/10">
-      <Image
-        src={mezquitaInterior}
-        alt={dictionary.home.hero.imageAlt}
-        class="aspect-[4/5] w-full object-cover"
-        format="webp"
-        quality={85}
-        loading="eager"
-        fetchpriority="high"
-      />
     </div>
   </div>
 </section>
 
 <style>
-  @keyframes hero-enter {
-    from {
-      opacity: 0;
-      transform: translateY(0.75rem);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  @keyframes hero-content-enter {
+    from { opacity: 0; transform: translateY(1rem); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  .hero-enter {
-    animation: hero-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  #home-hero-title,
+  #home-hero-title + p,
+  #home-hero-title ~ div {
+    animation: hero-content-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .hero-enter-delay {
-    animation-delay: 100ms;
-  }
+  #home-hero-title + p { animation-delay: 80ms; }
+  #home-hero-title ~ div { animation-delay: 160ms; }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-enter,
-    .hero-enter-delay {
-      animation: none;
-    }
+    #home-hero-title,
+    #home-hero-title + p,
+    #home-hero-title ~ div { animation: none; }
   }
 </style>
