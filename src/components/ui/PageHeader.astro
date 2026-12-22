@@ -1,6 +1,4 @@
 ---
-import GeometricPattern from "@/components/ui/GeometricPattern.astro";
-
 interface Props {
   title: string;
   description: string;
@@ -10,10 +8,8 @@ interface Props {
 const { title, description, eyebrow = "Masjid Hamza" } = Astro.props;
 ---
 
-<section class="relative isolate overflow-hidden border-b border-border/70 bg-surface-warm">
-  <GeometricPattern class="inset-0 z-0 opacity-[0.04]" />
-
-  <header class="relative z-10 mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
+<section class="border-b border-border bg-surface-warm">
+  <header class="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
     <div class="flex items-center gap-3">
       <span class="h-px w-8 bg-accent" aria-hidden="true"></span>
       <span class="text-xs font-semibold uppercase tracking-widest text-accent-dark">
@@ -21,11 +17,11 @@ const { title, description, eyebrow = "Masjid Hamza" } = Astro.props;
       </span>
     </div>
 
-    <h1 class="mt-5 max-w-4xl font-display text-4xl font-medium leading-[1.08] tracking-tight text-balance text-primary sm:text-5xl lg:text-6xl">
+    <h1 class="mt-4 max-w-4xl font-display text-3xl font-medium leading-[1.08] tracking-tight text-balance text-primary sm:text-4xl lg:text-5xl">
       {title}
     </h1>
 
-    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
       {description}
     </p>
   </header>

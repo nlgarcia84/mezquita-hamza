@@ -1,5 +1,6 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
+import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { getDictionary } from "@/i18n/utils";
 import { getLocalizedPath } from "@/i18n/routes";
@@ -57,7 +58,7 @@ const articleStructuredData = {
   ]}
 >
   <div class="bg-surface-warm">
-    <div class="mx-auto max-w-4xl px-6 py-12 lg:px-8 lg:py-20">
+    <div class="mx-auto max-w-4xl px-6 py-10 lg:px-8 lg:py-16">
       <a
         href={localizedPaths[locale] ?? getLocalizedPath("/blog", locale)}
         class="inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-primary transition-colors duration-200 hover:text-primary-light focus-visible:outline-2 focus-visible:outline-offset-4"
@@ -66,7 +67,7 @@ const articleStructuredData = {
         <span class="ms-2">{dictionary.blog.backToBlog}</span>
       </a>
 
-      <header class="mt-12 border-b border-border pb-10 sm:mt-16">
+      <header class="mt-8 border-b border-border pb-8 sm:mt-12">
         <p class="text-xs font-semibold uppercase tracking-widest text-accent-dark">
           {category}
         </p>
@@ -80,7 +81,22 @@ const articleStructuredData = {
         </div>
       </header>
 
-      <article class="blog-content mt-10 sm:mt-14">
+      {post.data.image && (
+        <figure class="mt-8 overflow-hidden bg-primary-dark sm:mt-10">
+          <Image
+            src={post.data.image}
+            alt={post.data.imageAlt ?? ""}
+            format="webp"
+            quality={82}
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 896px) 100vw, 832px"
+            loading="eager"
+            class="aspect-[16/8] w-full object-cover"
+          />
+        </figure>
+      )}
+
+      <article class="blog-content mt-8 sm:mt-12">
         <slot />
       </article>
     </div>

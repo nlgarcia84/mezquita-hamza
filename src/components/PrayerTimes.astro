@@ -16,13 +16,16 @@ const fallbackUrl = "https://mawaqit.net/en/w/mezquita-hamza-barcelona-08026-spa
 const iframeTitle = `${dictionary.prayerTimes.title} · MAWAQIT`;
 ---
 
-<section class="bg-surface-warm px-6 py-12 lg:px-8 lg:py-20" aria-labelledby="prayer-times-title">
+<section class="bg-surface-warm px-6 py-12 lg:px-8 lg:py-16" aria-labelledby="prayer-times-title">
   <div class="mx-auto max-w-7xl">
-    <header class="mb-6 max-w-2xl">
-      <h2 id="prayer-times-title" class="font-display text-3xl font-medium leading-tight text-primary sm:text-4xl">
+    <header class="mb-7 grid gap-4 border-t border-border pt-5 lg:grid-cols-[0.75fr_1.25fr] lg:items-end lg:gap-12">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent-dark">MAWAQIT</p>
+        <h2 id="prayer-times-title" class="mt-4 font-display text-4xl font-medium leading-tight tracking-tight text-primary sm:text-5xl">
         {dictionary.prayerTimes.title}
-      </h2>
-      <p class="mt-3 text-base leading-relaxed text-muted">
+        </h2>
+      </div>
+      <p class="max-w-xl text-lg leading-relaxed text-muted">
         {dictionary.prayerTimes.description}
       </p>
     </header>
@@ -31,7 +34,7 @@ const iframeTitle = `${dictionary.prayerTimes.title} · MAWAQIT`;
       data-mawaqit-widget
       data-horizontal-url={horizontalUrl}
       data-vertical-url={verticalUrl}
-      class="min-w-0 overflow-x-hidden rounded-xl border border-border bg-surface"
+      class="min-w-0 overflow-x-hidden border-y border-border bg-surface"
     >
       <div data-mawaqit-frame class="min-w-0 w-full" aria-live="off"></div>
 
@@ -39,6 +42,7 @@ const iframeTitle = `${dictionary.prayerTimes.title} · MAWAQIT`;
         <iframe
           src={horizontalUrl}
           title={iframeTitle}
+          loading="lazy"
           class="block h-[25rem] min-w-0 w-full max-w-full border-0"
         ></iframe>
       </template>
@@ -47,6 +51,7 @@ const iframeTitle = `${dictionary.prayerTimes.title} · MAWAQIT`;
         <iframe
           src={verticalUrl}
           title={iframeTitle}
+          loading="lazy"
           class="block h-[38rem] w-full max-w-full border-0"
         ></iframe>
       </template>

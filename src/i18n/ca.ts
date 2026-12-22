@@ -14,7 +14,7 @@ export const ca: Dictionary = {
     contact: "Contacte",
     donations: "Donacions",
     blog: "Blog",
-    communitySince: "Al servei de la comunitat des de 1999",
+    communitySince: "Al servei de la comunitat",
     location: "El Clot, Barcelona",
     mainNavigation: "Navegació principal",
     mobileNavigation: "Navegació mòbil",
@@ -32,20 +32,20 @@ export const ca: Dictionary = {
       "Ajuda'ns a preservar el nostre llegat i a construir un futur per a les properes generacions.",
     campaignCta: "Dona suport a la campanya",
     brandDescription:
-      "Un espai de fe, coneixement i comunitat a Barcelona des de 1999.",
+      "Un espai de fe, coneixement i comunitat a Barcelona.",
     legalComingSoon: "Enllaços legals pròximament",
     rightsReserved: "Tots els drets reservats",
     developerCredit: "Lloc web desenvolupat per normanleyva.dev",
   },
   home: {
-    metaTitle: "Mesquita Hamza a El Clot, Barcelona | Des de 1999",
-    metaDescription: "Mesquita Hamza al servei de la comunitat del Clot de Barcelona des de 1999.",
+    metaTitle: "Mesquita Hamza a El Clot, Barcelona",
+    metaDescription: "Mesquita Hamza al servei de la comunitat del Clot de Barcelona.",
     hero: {
       eyebrow: "Barcelona · Des de 1999",
       titleBefore: "Un espai de fe, comunitat i",
       titleEmphasis: "esperança.",
       description:
-        "Des de 1999, acompanyem la nostra comunitat en el seu creixement espiritual, educatiu i social. Avui, junts, construïm el futur de la nostra mesquita.",
+        "Acompanyem la nostra comunitat en el seu creixement espiritual, educatiu i social. Avui, junts, construïm el futur de la nostra mesquita.",
       donateCta: "Dona suport al nostre projecte",
       historyCta: "La nostra història",
       imageAlt: "Interior de la mesquita Hamza de Barcelona",

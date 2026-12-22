@@ -20,21 +20,17 @@ const { currency, updatedAt, raised, goal, deadline } = fundraising;
 const { realPercentage, remaining, progress, validRaised, validGoal } =
   calculateFundraising(raised, goal);
 const formatterLocale = locale === "ca" ? "ca-ES" : locale === "ar" ? "ar" : "es-ES";
-
 const currencyFormatter = new Intl.NumberFormat(formatterLocale, {
   style: "currency",
   currency,
   maximumFractionDigits: 0,
 });
-
 const formattedRaised = currencyFormatter.format(validRaised);
 const formattedGoal = currencyFormatter.format(validGoal);
 const formattedRemaining = currencyFormatter.format(remaining);
-
 const formattedPercentage = new Intl.NumberFormat(formatterLocale, {
   maximumFractionDigits: 2,
 }).format(realPercentage);
-
 const formattedDate = new Intl.DateTimeFormat(formatterLocale, {
   day: "numeric",
   month: "long",
@@ -43,102 +39,59 @@ const formattedDate = new Intl.DateTimeFormat(formatterLocale, {
 }).format(new Date(updatedAt));
 ---
 
-<section id="fundraising" class="bg-primary text-white">
-  <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:gap-20 lg:px-8 lg:py-24">
-    <!-- Columna izquierda: contenido -->
-    <div class="min-w-0">
-      <div class="flex items-center gap-3">
-        <span class="h-px w-8 shrink-0 bg-accent" aria-hidden="true"></span>
-
-        <span class="text-xs font-semibold uppercase tracking-widest text-accent">
-          {dictionary.home.fundraising.eyebrow}
-        </span>
-      </div>
-
-      <h2 class="mt-5 font-display text-4xl font-medium leading-[1.1] tracking-tight text-balance text-white sm:text-5xl">
+<section id="fundraising" class="bg-primary-dark text-white">
+  <div class="mx-auto grid max-w-7xl gap-12 px-6 py-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-24 lg:px-8 lg:py-16">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+        {dictionary.home.fundraising.eyebrow}
+      </p>
+      <h2 class="mt-5 max-w-xl font-display text-4xl font-medium leading-[1.02] tracking-tight text-white sm:text-5xl">
         {dictionary.home.fundraising.title}
       </h2>
-
-      <p class="mt-6 max-w-lg text-lg leading-relaxed text-white/80">
+      <p class="mt-6 max-w-md text-lg leading-relaxed text-white/75">
         {dictionary.home.fundraising.description}
       </p>
     </div>
 
-    <!-- Columna derecha: recaudación -->
-    <div class="min-w-0">
-      <div class="rounded-xl border border-white/20 bg-primary-light p-6 shadow-lg shadow-black/10 sm:p-8">
-        <span class="text-xs font-semibold uppercase tracking-widest text-accent-light">
-          {dictionary.home.fundraising.totalRaised}
-        </span>
-
-        <p class="mt-3 text-4xl font-bold tracking-tight tabular-nums sm:text-5xl lg:text-6xl">
-          {formattedRaised}
-        </p>
-
-        <!-- Encabezado del progreso -->
-        <div class="mt-6 flex items-center justify-between gap-2">
-          <p class="text-sm text-white/80">{dictionary.home.fundraising.progressLabel}</p>
-
-          <p class="shrink-0 text-sm font-bold text-accent-light tabular-nums">
-            {formattedPercentage} %
+    <div class="border-t border-white/20 pt-6 sm:pt-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-accent-light">
+            {dictionary.home.fundraising.totalRaised}
+          </span>
+          <p class="mt-2 font-display text-5xl font-medium tracking-tight tabular-nums sm:text-6xl">
+            {formattedRaised}
           </p>
         </div>
+        <p class="text-sm font-bold text-accent-light tabular-nums">{formattedPercentage} %</p>
+      </div>
 
-        <!-- Barra de progreso -->
-        <div
-          class="mt-3 h-3 w-full overflow-hidden rounded-full bg-white/15"
-          role="progressbar"
-          aria-label={dictionary.home.fundraising.progressAriaLabel}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={progress}
-          aria-valuetext={`${formattedPercentage} ${dictionary.home.fundraising.progressAriaSuffix}`}
-        >
-          <div
-            id="fundraising-progress-fill"
-            class="h-full rounded-full bg-accent transition-[width] ease-out duration-[1500ms] motion-reduce:transition-none"
-            style={{ width: `${progress}%` }}
-          ></div>
+      <div class="mt-5 h-2 w-full overflow-hidden rounded-full bg-white/15" role="progressbar" aria-label={dictionary.home.fundraising.progressAriaLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-valuetext={`${formattedPercentage} ${dictionary.home.fundraising.progressAriaSuffix}`}>
+        <div id="fundraising-progress-fill" class="h-full rounded-full bg-accent transition-[width] ease-out duration-[1500ms] motion-reduce:transition-none" style={{ width: `${progress}%` }}></div>
+      </div>
+
+      <dl class="mt-6 grid grid-cols-2 gap-6 border-y border-white/15 py-5 sm:grid-cols-[1fr_1fr_auto] sm:gap-8">
+        <div>
+          <dt class="text-xs text-white/65">{dictionary.home.fundraising.goal}</dt>
+          <dd class="mt-1 text-lg font-semibold tabular-nums">{formattedGoal}</dd>
         </div>
+        <div>
+          <dt class="text-xs text-white/65">{dictionary.home.fundraising.remaining}</dt>
+          <dd class="mt-1 text-lg font-semibold tabular-nums">{formattedRemaining}</dd>
+        </div>
+        <div class="col-span-2 sm:col-span-1 sm:text-end">
+          <dt class="text-xs text-white/65">{dictionary.home.fundraising.updatedPrefix}</dt>
+          <dd class="mt-1 text-sm tabular-nums"><time datetime={updatedAt}>{formattedDate}</time></dd>
+        </div>
+      </dl>
 
+      <Button href={localizedPath("/donaciones")} variant="accent" size="lg" fullWidth class="mt-6">
+        <Heart size={20} aria-hidden="true" />
+        {dictionary.home.fundraising.donateCta}
+      </Button>
+
+      <div class="mt-5 opacity-80">
         <Countdown locale={locale} deadline={deadline} />
-
-        <!-- Métricas económicas -->
-        <dl class="mt-6 grid grid-cols-2 divide-x divide-white/15">
-          <div class="min-w-0 pe-3 sm:pe-4">
-            <dt class="text-xs font-medium text-white/80">{dictionary.home.fundraising.goal}</dt>
-
-            <dd class="mt-1 text-lg font-semibold tabular-nums sm:text-xl">
-              {formattedGoal}
-            </dd>
-          </div>
-
-          <div class="min-w-0 ps-3 sm:ps-4">
-            <dt class="text-xs font-medium text-white/80">{dictionary.home.fundraising.remaining}</dt>
-
-            <dd class="mt-1 text-lg font-semibold tabular-nums sm:text-xl">
-              {formattedRemaining}
-            </dd>
-          </div>
-        </dl>
-
-        <!-- Llamada a la acción -->
-        <Button
-          href={localizedPath("/donaciones")}
-          variant="accent"
-          size="lg"
-          fullWidth
-          class="mt-6"
-        >
-          <Heart size={20} aria-hidden="true" />
-          {dictionary.home.fundraising.donateCta}
-        </Button>
-
-        <!-- Fecha de actualización -->
-        <p class="mt-4 text-center text-xs text-white/80">
-          {dictionary.home.fundraising.updatedPrefix}{" "}
-          <time datetime={updatedAt}>{formattedDate}</time>
-        </p>
       </div>
     </div>
   </div>
@@ -146,30 +99,15 @@ const formattedDate = new Intl.DateTimeFormat(formatterLocale, {
 
 <script define:vars={{ progress }}>
   const progressFill = document.getElementById("fundraising-progress-fill");
-
-  if (
-    progressFill &&
-    "IntersectionObserver" in window &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
+  if (progressFill && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     let hasAnimated = false;
+    const observer = new IntersectionObserver((entries) => {
+      if (hasAnimated || !entries.some((entry) => entry.isIntersecting)) return;
+      hasAnimated = true;
+      observer.disconnect();
+      progressFill.style.width = `${progress}%`;
+    }, { threshold: 0.25 });
     progressFill.style.width = "0%";
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (hasAnimated || !entries.some((entry) => entry.isIntersecting)) {
-          return;
-        }
-
-        hasAnimated = true;
-        observer.disconnect();
-        requestAnimationFrame(() => {
-          progressFill.style.width = `${progress}%`;
-        });
-      },
-      { threshold: 0.25 },
-    );
-
     observer.observe(progressFill);
   }
 </script>

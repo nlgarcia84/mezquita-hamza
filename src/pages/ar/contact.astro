@@ -8,5 +8,5 @@ const dictionary = getDictionary(locale);
 ---
 
 <MainLayout title={dictionary.contact.metaTitle} description={dictionary.contact.metaDescription}>
-  <InstitutionalStatusPage content={dictionary.contact} futureFormNote={dictionary.contact.futureFormNote} />
+  <InstitutionalStatusPage content={dictionary.contact} futureFormNote={dictionary.contact.futureFormNote} location={{ address: dictionary.footer.address, mapsCta: dictionary.footer.mapsCta }} />
 </MainLayout>

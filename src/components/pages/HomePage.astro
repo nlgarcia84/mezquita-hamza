@@ -1,5 +1,6 @@
 ---
 import Hero from "@/components/sections/Hero.astro";
+import HomePrayerAccess from "@/components/sections/HomePrayerAccess.astro";
 import Fundraising from "@/components/sections/Fundraising.astro";
 import type { Locale } from "@/i18n/types";
 
@@ -11,4 +12,5 @@ const { locale } = Astro.props;
 ---
 
 <Hero locale={locale} />
+<HomePrayerAccess locale={locale} />
 <Fundraising locale={locale} />

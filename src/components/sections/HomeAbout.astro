@@ -1,0 +1,43 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import Button from "@/components/ui/Button.astro";
+import { getDictionary } from "@/i18n/utils";
+import { getAvailableLocalizedPath, getFallbackPath } from "@/i18n/routes";
+import type { Locale } from "@/i18n/types";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dictionary = getDictionary(locale);
+const localizedPath = (href: string) =>
+  getAvailableLocalizedPath(href, locale) ?? getFallbackPath(href);
+const { about } = dictionary;
+---
+
+<section class="bg-surface-warm" aria-labelledby="home-about-title">
+  <div class="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24 lg:px-8 lg:py-20">
+    <div class="flex items-center gap-5 border-b border-accent pb-5 lg:block lg:border-b-0 lg:border-s lg:pb-0 lg:ps-8">
+      <span class="font-display text-[clamp(4.5rem,10vw,8rem)] font-medium leading-[0.75] tracking-[-0.06em] text-primary">
+        1999
+      </span>
+      <p class="max-w-xs text-sm leading-relaxed text-muted lg:mt-6">
+        {about.originsNote}
+      </p>
+    </div>
+
+    <div class="max-w-2xl">
+      <h2 id="home-about-title" class="max-w-xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-primary sm:text-5xl">
+        {about.originsTitle}
+      </h2>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        {about.originsParagraphs[0]}
+      </p>
+      <Button href={localizedPath("/nosotros")} variant="ghost" size="md" class="mt-7 px-0 hover:text-primary-light">
+        {dictionary.home.hero.historyCta}
+        <ArrowUpRight size={16} class={locale === "ar" ? "rotate-[-90deg]" : undefined} aria-hidden="true" />
+      </Button>
+    </div>
+  </div>
+</section>

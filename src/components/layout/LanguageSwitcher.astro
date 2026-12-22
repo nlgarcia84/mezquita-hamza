@@ -9,9 +9,10 @@ interface Props {
   locale: Locale;
   mobile?: boolean;
   localizedPaths?: Partial<Record<Locale, string>>;
+  overlay?: boolean;
 }
 
-const { locale, mobile = false, localizedPaths } = Astro.props;
+const { locale, mobile = false, localizedPaths, overlay = false } = Astro.props;
 const dictionary = getDictionary(locale);
 const currentPath = Astro.url.pathname;
 const languageOptions = locales.map((targetLocale) => ({
@@ -28,18 +29,21 @@ const languageOptions = locales.map((targetLocale) => ({
 >
   <summary
     class:list={[
-      "flex min-h-11 min-w-32 cursor-pointer list-none items-center justify-between gap-3 rounded-lg border border-primary bg-surface px-4 py-2.5 text-sm font-medium text-primary transition-[background-color,border-color,box-shadow] duration-200 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus group-open:bg-primary/5 group-open:shadow-sm [&::-webkit-details-marker]:hidden motion-reduce:transition-none",
+      "flex min-h-11 w-11 min-w-11 cursor-pointer list-none items-center justify-center gap-0 rounded-lg border px-0 py-2.5 text-sm font-medium transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus group-open:shadow-sm [&::-webkit-details-marker]:hidden motion-reduce:transition-none max-md:border-transparent max-md:bg-transparent max-md:hover:bg-transparent max-md:group-open:bg-transparent md:min-w-32 md:w-auto md:justify-between md:gap-3 md:px-4",
+      overlay && !mobile
+        ? "border-white/70 bg-black/10 text-white hover:bg-white/10 group-open:bg-white/10"
+        : "border-primary bg-surface text-primary hover:bg-primary/5 group-open:bg-primary/5",
       mobile ? "w-full" : "",
     ]}
     aria-label={dictionary.common.languageSelector}
   >
     <span class="flex min-w-0 items-center gap-2">
-      <Globe size={16} class="shrink-0 text-primary" aria-hidden="true" />
-      <span class="truncate">{localeConfig[locale].label}</span>
+      <Globe size={18} class:list={["shrink-0", overlay && !mobile ? "text-white" : "text-primary"]} aria-hidden="true" />
+      <span class="hidden truncate md:inline">{localeConfig[locale].label}</span>
     </span>
     <ChevronDown
       size={16}
-      class="shrink-0 text-primary transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+      class:list={["shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none", overlay && !mobile ? "text-white" : "text-primary"]}
       aria-hidden="true"
     />
   </summary>
