@@ -36,6 +36,11 @@ const navLinks: NavLink[] = [
   { key: "contact", href: "/contacto" },
 ];
 
+const mobileNavLinks: NavLink[] = [
+  ...navLinks,
+  { key: "donations", href: "/donaciones" },
+];
+
 const currentRouteKey = getSiteRouteKey(Astro.url.pathname);
 const currentIsBlogPath = isBlogPath(Astro.url.pathname);
 const localizedPath = (href: string) =>
@@ -160,7 +165,7 @@ const localizedPath = (href: string) =>
     inert
   >
     <ul class="flex flex-col gap-0">
-      {navLinks.map((link) => (
+      {mobileNavLinks.map((link) => (
         <li>
           <a
             href={localizedPath(link.href)}
@@ -303,6 +308,21 @@ const localizedPath = (href: string) =>
 
     #site-header[data-menu-open="true"] #site-logo {
       filter: brightness(0) invert(1);
+    }
+
+    #site-header[data-menu-open="true"] #menu-toggle,
+    #site-header[data-menu-open="true"] :global(summary),
+    #site-header[data-menu-open="true"] :global(summary svg) {
+      color: #f5f1e8;
+    }
+
+    #site-header[data-menu-open="true"] :global(summary) {
+      background-color: transparent;
+    }
+
+    #site-header[data-menu-open="true"] #menu-toggle:hover,
+    #site-header[data-menu-open="true"] :global(summary:hover) {
+      background-color: rgba(245, 241, 232, 0.1);
     }
 
     #site-header[data-menu-open="true"] #mobile-menu {
