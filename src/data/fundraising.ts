@@ -9,7 +9,7 @@ interface FundraisingCampaign {
 export const fundraising: FundraisingCampaign = {
   goal: 350000,
   currency: "EUR",
-  updatedAt: "2026-12-15",
-  raised: 117000,
+  updatedAt: "2026-12-24",
+  raised: 120000,
   deadline: "2027-05-01T00:00:00+02:00",
 };

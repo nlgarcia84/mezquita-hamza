@@ -10,9 +10,9 @@ interface DonationConfig {
 export const donations: DonationConfig = {
   campaignUrl:
     "https://islamicfundraising.com/project/salvemos-la-mezquita-hamza-de-barcelona",
-  bankName: "Banco Santander",
+  bankName: "CAIXABANK",
   accountHolder: "MEZQUITA HAMZA",
-  iban: "ES32 0049 3165 6828 1422 7260",
-  bic: "BSCHESMM",
+  iban: "ES21 2100 3235 3622 0079 8792",
+  bic: "CAIXESBBXXX",
   reference: "DONACIÓN PARA MEZQUITA HAMZA",
 };
